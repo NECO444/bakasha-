@@ -1323,7 +1323,13 @@ function setActiveNavigation(activeId) {
   }
 }
 document.querySelector("#back-button").addEventListener("click", returnToSetup);
-document.querySelector("#new-table-button").addEventListener("click", returnToSetup);
+document.querySelector("#new-table-button").addEventListener("click", () => {
+  if (!online.isHost && online.publicData?.status === "finished") {
+    void leaveFinishedRoom();
+    return;
+  }
+  returnToSetup();
+});
 document.querySelector("#nav-play-button").addEventListener("click", returnToSetup);
 document.querySelector("#brand-home-link").addEventListener("click", (event) => {
   event.preventDefault();
@@ -3012,9 +3018,13 @@ function updateRematchControls(data) {
   const message = document.querySelector("#rematch-status");
   const startQueued = document.querySelector("#start-queued-match");
   const endRoom = document.querySelector("#end-room-from-result");
+  const returnButton = document.querySelector("#new-table-button");
   const waitingCount = Array.isArray(data.nextMatchPlayers) ? data.nextMatchPlayers.length : 0;
   startQueued.classList.toggle("hidden", !online.isHost || data.status !== "finished" || waitingCount === 0);
   endRoom.classList.toggle("hidden", !online.isHost);
+  returnButton.textContent = data.status === "finished" && !online.isHost
+    ? "Leave table"
+    : "Back to lobby";
   if (requests[online.seat]) {
     button.textContent = "Waiting for a reply…";
     button.disabled = true;
@@ -3221,6 +3231,22 @@ async function endOnlineRoom() {
     returnToSetup();
     window.history.replaceState(null, "", window.location.pathname);
     showToast("Game ended. The invite link is closed.");
+  } catch (error) {
+    showToast(onlineErrorMessage(error));
+  }
+}
+
+async function leaveFinishedRoom() {
+  if (!online.roomCode || online.isHost || online.publicData?.status !== "finished") return;
+  if (!window.confirm("Leave this table? The chat history will be cleared for everyone.")) return;
+  const code = online.roomCode;
+  try {
+    await callGameApi("/api/rooms/active", "POST", { action: "leave", roomCode: code });
+    removeStored(roomStorageKey(code));
+    returnToSetup();
+    window.history.replaceState(null, "", window.location.pathname);
+    await Promise.all([refreshActiveRooms(), refreshPublicRooms()]);
+    showToast("You left the table. The chat history has been cleared.");
   } catch (error) {
     showToast(onlineErrorMessage(error));
   }

@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handleAction, handleChat, handleCreate, handleJoin, handleState } from "../lib/rooms.js";
+import {
+  handleAction,
+  handleActiveRoomAction,
+  handleChat,
+  handleCreate,
+  handleJoin,
+  handleRematch,
+  handleState,
+} from "../lib/rooms.js";
 import { loadRoom, saveRoom } from "../lib/store.js";
 import { accountRequest, createTestAccount } from "../test-helpers/auth.js";
 
@@ -10,7 +18,7 @@ const req = (code, token, account, route = "chat") => accountRequest(
   token ? { authorization: `Bearer ${token}` } : {},
 );
 
-test("room chat is private to players, bounded, and cleared when the game ends", async () => {
+test("room chat is private to players, bounded, and preserved through a rematch", async () => {
   const host = await createTestAccount("ann");
   const guest = await createTestAccount("ben");
   const created = await handleCreate({ request: accountRequest("/api/rooms", host), body: {} });
@@ -59,6 +67,54 @@ test("room chat is private to players, bounded, and cleared when the game ends",
   });
   assert.equal(finished.publicData.status, "finished");
   assert.deepEqual(finished.publicData.chatMessages, []);
-  assert.deepEqual((await loadRoom(code)).chatMessages, []);
+  const finishedRoom = await loadRoom(code);
+  assert.equal(finishedRoom.chatMessages[0].text, "hello friend");
   await assert.rejects(handleChat({ request: req(code, created.token, host), body: { message: "After the game" } }), (error) => error.status === 409);
+
+  const otherToken = winnerSeat === 0 ? joined.token : created.token;
+  const otherAccount = winnerSeat === 0 ? guest : host;
+  await handleRematch({ request: req(code, winnerToken, winnerAccount, "rematch") });
+  const rematch = await handleRematch({ request: req(code, otherToken, otherAccount, "rematch") });
+  assert.equal(rematch.publicData.status, "playing");
+  assert.equal(rematch.publicData.chatMessages[0].text, "hello friend");
+  assert.equal(rematch.publicData.chatMessages.length, 1);
+});
+
+test("leaving after a finished match clears chat before the next player joins", async () => {
+  const host = await createTestAccount("chat_leave_host");
+  const guest = await createTestAccount("chat_leave_guest");
+  const created = await handleCreate({ request: accountRequest("/api/rooms", host), body: {} });
+  const joined = await handleJoin({
+    request: req(created.roomCode, null, guest, "join"),
+    body: {},
+  });
+  await handleChat({
+    request: req(created.roomCode, created.token, host),
+    body: { message: "This stays private to this table." },
+  });
+
+  const room = await loadRoom(created.roomCode);
+  room.status = "finished";
+  room.game.finished = true;
+  room.rematchRequests = [false, false];
+  await saveRoom(created.roomCode, room);
+
+  await handleActiveRoomAction({
+    request: accountRequest("/api/rooms/active", guest),
+    body: { action: "leave", roomCode: created.roomCode },
+  });
+  const afterLeave = await loadRoom(created.roomCode);
+  assert.equal(afterLeave.status, "waiting");
+  assert.equal(afterLeave.game, null);
+  assert.deepEqual(afterLeave.chatMessages, []);
+  assert.deepEqual(afterLeave.players.map((player) => player.name), [host.username]);
+
+  const nextGuest = await createTestAccount("chat_leave_next");
+  const nextMatch = await handleJoin({
+    request: req(created.roomCode, null, nextGuest, "join"),
+    body: {},
+  });
+  assert.equal(nextMatch.publicData.status, "playing");
+  assert.deepEqual(nextMatch.publicData.chatMessages, []);
+  assert.equal(joined.seat, 1);
 });
