@@ -1327,6 +1327,24 @@ document.querySelector("#brand-home-link").addEventListener("click", (event) => 
   event.preventDefault();
   returnToSetup();
 });
+document.querySelector("#me-button")?.addEventListener("click", () => {
+  document.querySelector("#account-button")?.click();
+});
+document.querySelector("#wallet-button")?.addEventListener("click", () => {
+  showToast("Wallet is ready for your next 1,200 credits.");
+});
+document.querySelector("#practice-shortcut")?.addEventListener("click", () => {
+  document.querySelector("#training-game-button")?.click();
+});
+document.querySelector("#rules-shortcut")?.addEventListener("click", () => {
+  document.querySelector("#game-rules-button")?.click();
+});
+document.querySelector("#leaders-shortcut")?.addEventListener("click", () => {
+  openLeaderboard();
+});
+document.querySelector("#home-install-close")?.addEventListener("click", (event) => {
+  event.currentTarget.closest(".home-install")?.classList.add("hidden");
+});
 chatToggle.addEventListener("click", () => {
   const data = online.publicData;
   if (!data || data.status !== "playing" || !data.game || data.game.finished) return;
@@ -1793,7 +1811,7 @@ const tutorialSteps = [
 let tutorialActionComplete = false;
 
 function updateStatsButton() {
-  document.querySelector("#stats-button").classList.toggle("hidden", !accountUser);
+  document.querySelector("#stats-button").classList.remove("hidden");
 }
 
 function renderTutorialStep() {
@@ -1937,7 +1955,7 @@ function updateAccountUI(user) {
   updateStatsButton();
   accountButton.textContent = user ? user.username : "Sign in";
   accountButton.title = user ? `Signed in as ${user.username}` : "Sign in or create an account";
-  friendsButton.classList.toggle("hidden", !user);
+  friendsButton.classList.remove("hidden");
   closeAccount.classList.toggle("hidden", !user);
   formPanel.classList.toggle("hidden", Boolean(user));
   sessionPanel.classList.toggle("hidden", !user);

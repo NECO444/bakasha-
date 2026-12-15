@@ -3,33 +3,35 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111827">
-    <meta name="description" content="Play BAKASHA online with friends.">
-    <title>BAKASHA — Play together</title>
+    <meta name="theme-color" content="#315fd4">
+    <meta name="description" content="Play ZIMPAKA online with friends.">
+    <title>ZIMPAKA — Play together</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="loading-screen" id="loading-screen" role="status" aria-label="Loading BAKASHA">
+    <div class="loading-screen" id="loading-screen" role="status" aria-label="Loading ZIMPAKA">
       <div class="loading-mark" aria-hidden="true">
         <span class="loading-suits"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></span>
       </div>
-      <span class="loading-wordmark">BAKA<span>SHA</span></span>
+      <span class="loading-wordmark">ZIM<span>PAKA</span></span>
       <span class="loading-caption">SHUFFLING THE DECK</span>
     </div>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" id="brand-home-link" href="#" aria-label="BAKASHA home">
+        <a class="brand" id="brand-home-link" href="#" aria-label="ZIMPAKA home">
           <span class="brand-mark" aria-hidden="true"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></span>
-          <span>BAKA<span class="brand-accent">SHA</span></span>
+          <span>ZIM<span class="brand-accent">PAKA</span></span>
         </a>
         <nav class="primary-nav" aria-label="Main navigation">
-          <button class="text-button nav-link active" id="nav-play-button" type="button" aria-current="page">Play</button>
-          <button class="text-button nav-link hidden" id="stats-button" type="button">My stats</button>
-          <button class="text-button nav-link" id="leaderboard-button" type="button" aria-label="Open public leaderboard">Leaderboard</button>
-          <button class="text-button nav-link hidden" id="friends-button" type="button">Friends <span class="friends-challenge-badge hidden" id="friends-challenge-badge" aria-label="Incoming game challenges"></span></button>
+          <button class="text-button nav-link active" id="nav-play-button" type="button" aria-current="page">Home</button>
+          <button class="text-button nav-link" id="stats-button" type="button">Games</button>
+          <button class="text-button nav-link" id="friends-button" type="button">Players <span class="friends-challenge-badge hidden" id="friends-challenge-badge" aria-label="Incoming game challenges"></span></button>
+          <button class="text-button nav-link" id="wallet-button" type="button">Wallet</button>
+          <button class="text-button nav-link" id="me-button" type="button">Me</button>
+          <button class="text-button nav-link hidden" id="leaderboard-button" type="button" aria-label="Open public leaderboard">Leaderboard</button>
         </nav>
         <div class="topbar-right">
           <span class="mode-badge"><span class="mode-dot"></span> <span id="mode-label">Choose game</span></span>
@@ -50,9 +52,9 @@
             </section>
             <div class="setup-card-head">
               <div class="home-hero-copy">
-                <span class="home-hero-eyebrow">THE CLUBHOUSE IS OPEN</span>
-                <h2 id="setup-title">One more hand?</h2>
-                <p>Good cards, close calls, and bragging rights. Pull up a chair.</p>
+                <span class="home-hero-eyebrow">GOOD AFTERNOON</span>
+                <h2 id="setup-title">bigfella</h2>
+                <p>Welcome back to ZIMPAKA.</p>
               </div>
               <div class="home-card-fan" aria-hidden="true">
                 <span class="home-fan-card home-fan-card-left"><b>8</b><i>♥</i></span>
@@ -60,15 +62,19 @@
                 <span class="home-fan-card home-fan-card-right"><b>A</b><i>♠</i></span>
               </div>
             </div>
+            <section class="zim-credits" aria-label="Your credits">
+              <span>YOUR CREDITS</span>
+              <strong><i aria-hidden="true"></i>1,200</strong>
+            </section>
             <div class="home-action-grid" aria-label="Online games">
               <button class="home-action-card home-action-create" id="one-v-one-button" type="button">
                 <span class="home-action-icon" aria-hidden="true">♠</span>
-                <span class="home-action-copy"><strong>Deal a duel</strong><small>Challenge a friend to a private match</small></span>
+                <span class="home-action-copy"><strong>Find</strong><small>Join a game that's waiting</small></span>
                 <span class="home-action-arrow" aria-hidden="true">→</span>
               </button>
               <button class="home-action-card home-action-find" id="browse-games-button" type="button">
                 <span class="home-action-icon" aria-hidden="true">⌕</span>
-                <span class="home-action-copy"><strong>Join the table</strong><small>Find an open game and take a seat</small></span>
+                <span class="home-action-copy"><strong>Create</strong><small>Start a group and send the invite</small></span>
                 <span class="home-action-arrow" aria-hidden="true">→</span>
               </button>
             </div>
@@ -91,11 +97,21 @@
             </div>
           </section>
           <aside class="home-side-card" id="home-side-card" aria-label="Online play">
-            <section class="online-now-card" aria-label="Players online">
+            <div class="home-shortcuts">
+              <button type="button" id="practice-shortcut"><span aria-hidden="true">♟</span><strong>Practice</strong><small>with the bots</small></button>
+              <button type="button" id="rules-shortcut"><span aria-hidden="true">▣</span><strong>Rules</strong><small>how to play</small></button>
+              <button type="button" id="leaders-shortcut"><span aria-hidden="true">🏆</span><strong>Leaders</strong><small>this week</small></button>
+            </div>
+            <div class="home-install">
+              <div><strong>Put ZIMPAKA on your home screen</strong><small>Open it like an app, in one tap.</small></div>
+              <button type="button" id="home-install-button">Add</button>
+              <button type="button" class="home-install-close" id="home-install-close" aria-label="Dismiss install message">×</button>
+            </div>
+            <section class="online-now-card hidden" aria-label="Players online">
               <span class="online-now-dot" aria-hidden="true"></span>
               <span><strong id="online-now-count">—</strong><small>online now</small></span>
             </section>
-            <p class="presence-status" id="presence-status" role="status" aria-live="polite"></p>
+            <p class="presence-status hidden" id="presence-status" role="status" aria-live="polite"></p>
           </aside>
         </section>
 
