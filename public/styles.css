@@ -12744,3 +12744,29 @@ body.game-active .game-screen .opponent-back {
   background: #9f2037;
   box-shadow: 0 2px 0 #641426;
 }
+
+.leaderboard-card .leaderboard-table tbody td {
+  color: var(--ui-ink);
+  font-family: var(--ui-body-font);
+}
+.leaderboard-card .leaderboard-table tbody td:nth-child(2) {
+  font-family: var(--ui-display-font);
+  font-size: 15px;
+  font-weight: 400;
+}
+.leaderboard-card .leaderboard-table thead th {
+  border-bottom: 1px solid #d6deea;
+  color: #28466f;
+  background: #eaf1fb;
+  font-family: var(--ui-body-font);
+}
+.leaderboard-card .leaderboard-table tbody td:first-child {
+  color: var(--ui-blue-dark);
+}
+.leaderboard-card .leaderboard-table tbody tr.is-current-player td {
+  color: var(--ui-ink);
+  background: #eef4ff;
+}
+.leaderboard-card .leaderboard-table tbody tr.is-current-player td:first-child {
+  color: var(--ui-blue-dark);
+}
