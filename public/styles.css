@@ -13050,3 +13050,12 @@ body:not(.game-active) {
   color: #b9303b;
   background: #fff0f1;
 }
+
+body.game-active .game-screen .hand .playing-card {
+  margin-left: clamp(-28px, -2vw, -14px);
+}
+body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
+@media (max-width: 760px) {
+  body.game-active .game-screen .hand .playing-card { margin-left: -27px; }
+  body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
+}
