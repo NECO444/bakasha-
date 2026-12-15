@@ -12525,18 +12525,16 @@ body.game-active #toast.toast.toast-special {
 }
 
 body.game-active .game-screen .back-card {
-  border-color: #fff;
-  background:
-    linear-gradient(90deg, transparent 0 43%, var(--ui-yellow) 43% 57%, transparent 57%),
-    linear-gradient(135deg, var(--ui-red) 0 17%, transparent 17% 83%, var(--ui-green) 83%),
-    var(--ui-blue);
-  box-shadow: 0 7px 0 var(--ui-ink), 0 14px 22px var(--ui-shadow-dark);
+  border: 1px solid #ffffffd9;
+  border-radius: 12px;
+  background: var(--ui-blue);
+  box-shadow: 0 5px 12px var(--ui-shadow-dark);
 }
 body.game-active .game-screen .back-card::after {
-  border-color: #ffffffa6;
+  border: 1px solid #ffffff52;
 }
 body.game-active .game-screen .back-mark {
-  border: 2px solid var(--ui-ink);
+  border: 1px solid var(--ui-ink);
   color: transparent;
   background: var(--ui-yellow);
   font-size: 0;
@@ -12544,13 +12542,183 @@ body.game-active .game-screen .back-mark {
 body.game-active .game-screen .back-mark::before {
   color: var(--ui-ink);
   content: "B";
-  font: 400 25px/1 var(--ui-display-font);
+  font: 400 24px/1 var(--ui-display-font);
 }
 body.game-active .game-screen .opponent-back {
-  border-color: #fff;
-  background:
-    linear-gradient(90deg, transparent 0 43%, var(--ui-yellow) 43% 57%, transparent 57%),
-    linear-gradient(135deg, var(--ui-red) 0 17%, transparent 17% 83%, var(--ui-green) 83%),
-    var(--ui-blue);
-  box-shadow: 0 2px 0 var(--ui-ink);
+  border: 1px solid #ffffffd9;
+  border-radius: 4px;
+  background: var(--ui-blue);
+  box-shadow: 0 2px 4px var(--ui-shadow-dark);
+}
+
+body.game-active .game-screen .table-surface {
+  border: 1px solid #ffffff40;
+  background: linear-gradient(145deg, #3478dc, #2d66c4);
+  box-shadow: 0 12px 28px var(--ui-shadow-dark);
+}
+body.game-active .game-screen .table-surface::before {
+  border: 1px solid #ffffff24;
+}
+body.game-active .game-screen .opponent {
+  border: 1px solid #ffffffd9;
+  box-shadow: 0 3px 10px #17243b24;
+}
+body.game-active .game-screen .player-area {
+  border-top: 1px solid #ffffff2e;
+  background: linear-gradient(180deg, #2b62c4, #2459b9);
+  box-shadow: none;
+}
+body.game-active .game-screen .table-surface .playing-card {
+  border: 1px solid #dce3ed !important;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px #17243b2e;
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit] {
+  border-width: 1px !important;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px #17243b2e;
+  background: #fff !important;
+  background-image: none !important;
+}
+body.game-active .game-screen .table-surface .playing-card.is-playable:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--ui-yellow), 0 8px 16px #17243b30;
+}
+body.game-active .game-screen .table-surface .playing-card .card-face {
+  border: 1px solid #1d27323d;
+  box-shadow: 0 2px 4px #17243b18;
+}
+
+body h1,
+body h2,
+body h3,
+body .brand,
+body .home-action-copy strong,
+body .game-mode-option strong,
+body .home-shortcuts strong,
+body .leaderboard-tab,
+body .stats-filter,
+body .account-tab,
+body .playing-card .card-face,
+body .playing-card .card-corner {
+  font-family: var(--ui-display-font);
+}
+body .home-action-icon svg,
+body .home-shortcuts button > span svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body .home-action-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.8;
+}
+body .home-shortcuts button > span svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+}
+body,
+body button,
+body input,
+body textarea,
+body select {
+  font-family: var(--ui-body-font);
+}
+
+@media (max-width: 760px) {
+  #setup-screen .home-action-grid > .home-action-card {
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+    gap: 8px;
+    padding: 12px;
+  }
+  #setup-screen .home-action-grid > .home-action-card .home-action-icon {
+    width: 36px;
+    height: 36px;
+    grid-column: auto;
+  }
+  #setup-screen .home-action-grid > .home-action-card .home-action-copy { grid-column: auto; }
+  #setup-screen .home-action-grid > .home-action-card .home-action-arrow { grid-column: auto; }
+  body.game-active .game-screen .hand {
+    min-height: 96px;
+    justify-content: flex-start;
+    padding: 8px 6px 12px;
+    scroll-padding-inline: 6px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffffa6 #ffffff20;
+  }
+  body.game-active .game-screen .hand .playing-card {
+    width: clamp(48px, 14vw, 56px);
+    height: clamp(72px, 20vw, 80px);
+    margin-left: clamp(-6px, -1.5vw, -4px);
+    scroll-snap-align: center;
+  }
+  body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
+  body.game-active .game-screen .card-corner { top: 4px; left: 4px; font-size: 9px; }
+  body.game-active .game-screen .card-corner-bottom { top: auto; right: 4px; bottom: 4px; left: auto; }
+  body.game-active .game-screen .card-suit { font-size: 10px; }
+  body.game-active .game-screen .card-face { font-size: 24px; }
+  body.game-active .game-screen .playing-card[data-suit="wild"] .card-face { font-size: 20px; }
+
+  .leaderboard-page:not(.hidden) {
+    z-index: 40;
+    inset: 0;
+    width: auto;
+    height: 100dvh;
+    padding: 12px;
+  }
+  .leaderboard-card {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100dvh - 24px);
+    padding: 22px 12px 16px;
+  }
+  .leaderboard-card h2 { font-size: clamp(25px, 8vw, 32px); }
+  .leaderboard-card > p { font-size: 13px !important; }
+  .leaderboard-tabs { width: 100%; }
+  .leaderboard-tab { min-width: 0; padding: 0 3px; font-size: 12px; }
+  .leaderboard-table-wrap {
+    width: 100%;
+    max-height: min(44dvh, 360px);
+    overflow-x: hidden;
+  }
+  .leaderboard-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+  .leaderboard-table th:first-child,
+  .leaderboard-table td:first-child {
+    width: 34px;
+    text-align: center;
+  }
+  .leaderboard-table th:nth-child(3),
+  .leaderboard-table td:nth-child(3),
+  .leaderboard-table th:nth-child(4),
+  .leaderboard-table td:nth-child(4) {
+    width: 38px;
+    text-align: center;
+  }
+  .leaderboard-table th:nth-child(2),
+  .leaderboard-table td:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .leaderboard-table th:last-child,
+  .leaderboard-table td:last-child {
+    width: 58px;
+    text-align: right;
+  }
+}
+
+@media (max-width: 340px) {
+  body.game-active .game-screen .hand { padding-right: 4px; padding-left: 4px; }
+  body.game-active .game-screen .hand .playing-card { margin-left: -8px; }
 }

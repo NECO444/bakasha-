@@ -29,7 +29,7 @@
           <button class="text-button nav-link active" id="nav-play-button" type="button" aria-current="page">Home</button>
           <button class="text-button nav-link" id="stats-button" type="button">Games</button>
           <button class="text-button nav-link" id="friends-button" type="button">Players <span class="friends-challenge-badge hidden" id="friends-challenge-badge" aria-label="Incoming game challenges"></span></button>
-          <button class="text-button nav-link" id="me-button" type="button">Me</button>
+          <button class="text-button nav-link" id="me-button" type="button">Account</button>
           <button class="text-button nav-link hidden" id="leaderboard-button" type="button" aria-label="Open public leaderboard">Leaderboard</button>
         </nav>
         <div class="topbar-right">
@@ -58,13 +58,13 @@
             </div>
             <div class="home-action-grid" aria-label="Online games">
               <button class="home-action-card home-action-create" id="one-v-one-button" type="button">
-                <span class="home-action-icon" aria-hidden="true">♠</span>
+                <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 4.5 4.5"></path></svg></span>
                 <span class="home-action-copy"><strong>Find</strong><small>Join a game that's waiting</small></span>
                 <span class="home-action-arrow" aria-hidden="true">→</span>
               </button>
               <button class="home-action-card home-action-find" id="browse-games-button" type="button">
-                <span class="home-action-icon" aria-hidden="true">⌕</span>
-                <span class="home-action-copy"><strong>Create</strong><small>Start a group and send the invite</small></span>
+                <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="5" width="10" height="15" rx="2" transform="rotate(-8 4.5 5)"></rect><rect x="9.5" y="4" width="10" height="15" rx="2" transform="rotate(8 9.5 4)"></rect><path d="M9 11.5h2m4 0h2"></path></svg></span>
+                <span class="home-action-copy"><strong>Duel</strong><small>Challenge a friend to play one-on-one</small></span>
                 <span class="home-action-arrow" aria-hidden="true">→</span>
               </button>
             </div>
@@ -88,9 +88,9 @@
           </section>
           <aside class="home-side-card" id="home-side-card" aria-label="Online play">
             <div class="home-shortcuts">
-              <button type="button" id="practice-shortcut"><span aria-hidden="true">♟</span><strong>Practice</strong><small>with the bots</small></button>
-              <button type="button" id="rules-shortcut"><span aria-hidden="true">▣</span><strong>Rules</strong><small>how to play</small></button>
-              <button type="button" id="leaders-shortcut"><span aria-hidden="true">🏆</span><strong>Leaders</strong><small>this week</small></button>
+              <button type="button" id="practice-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="m12 12 6-6m-2 0h2v2"></path></svg></span><strong>Practice</strong><small>with the bots</small></button>
+              <button type="button" id="rules-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6c-2.7-1.8-5.4-2.1-8-1v14c2.6-1.1 5.3-.8 8 1m0-14c2.7-1.8 5.4-2.1 8-1v14c-2.6-1.1-5.3-.8-8 1m0-14v14"></path></svg></span><strong>Rules</strong><small>how to play</small></button>
+              <button type="button" id="leaders-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v4m-4 3h8m-7-3h6"></path></svg></span><strong>Leaders</strong><small>this week</small></button>
             </div>
             <section class="online-now-card hidden" aria-label="Players online">
               <span class="online-now-dot" aria-hidden="true"></span>
