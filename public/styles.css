@@ -13308,11 +13308,11 @@ body.game-active .game-screen .table-surface .hand .playing-card .card-suit { fo
 body.game-active .game-screen .table-surface .hand .playing-card .card-face {
   font-size: clamp(26px, 4vw, 42px);
 }
-body.game-active .game-screen .table-surface .hand .playing-card .card-rank { font-size: 18px; }
+body.game-active .game-screen .table-surface .hand .playing-card .card-rank { font-size: 22px; }
 body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-face {
   font-size: clamp(28px, 3.5vw, 36px);
 }
-body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-rank { font-size: 14px; }
+body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-rank { font-size: 18px; }
 @media (max-width: 760px) {
   body.game-active .game-screen .hand {
     --fan-card-width: 90px;
@@ -13324,9 +13324,9 @@ body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild
   body.game-active .game-screen .table-surface .hand .playing-card .card-corner { font-size: 13px; }
   body.game-active .game-screen .table-surface .hand .playing-card .card-suit { font-size: 15px; }
   body.game-active .game-screen .table-surface .hand .playing-card .card-face { font-size: 34px; }
-  body.game-active .game-screen .table-surface .hand .playing-card .card-rank { font-size: 16px; }
+  body.game-active .game-screen .table-surface .hand .playing-card .card-rank { font-size: 20px; }
   body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-face { font-size: 29px; }
-  body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-rank { font-size: 13px; }
+  body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-rank { font-size: 17px; }
 }
 @media (max-width: 390px) {
   body.game-active .game-screen .hand {
@@ -13338,9 +13338,9 @@ body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild
   body.game-active .game-screen .table-surface .hand .playing-card .card-corner { font-size: 12px; }
   body.game-active .game-screen .table-surface .hand .playing-card .card-suit { font-size: 14px; }
   body.game-active .game-screen .table-surface .hand .playing-card .card-face { font-size: 32px; }
-  body.game-active .game-screen .table-surface .hand .playing-card .card-rank { font-size: 15px; }
+  body.game-active .game-screen .table-surface .hand .playing-card .card-rank { font-size: 19px; }
   body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-face { font-size: 28px; }
-  body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-rank { font-size: 12px; }
+  body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] .card-rank { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   body.game-active .game-screen .hand .playing-card {
