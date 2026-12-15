@@ -10111,8 +10111,8 @@ body {
 
 /* BAKASHA home screen theme */
 :root {
-  --bakasha-blue: #315fd4;
-  --bakasha-blue-dark: #244aa8;
+  --bakasha-blue: #2a50b2;
+  --bakasha-blue-dark: #203f8d;
   --bakasha-red: #ef4d57;
   --bakasha-yellow: #ffd12b;
   --bakasha-green: #58cc02;
@@ -10604,9 +10604,9 @@ main {
 
 /* Unified BAKASHA visual system */
 :root {
-  --ui-blue: #315fd4;
-  --ui-blue-light: #4b7ce8;
-  --ui-blue-dark: #2449a6;
+  --ui-blue: #2a50b2;
+  --ui-blue-light: #3f6bce;
+  --ui-blue-dark: #1e408f;
   --ui-red: #e94d58;
   --ui-red-dark: #b9303b;
   --ui-yellow: #ffd12b;
@@ -10617,8 +10617,8 @@ main {
   --ui-line: #dce2ea;
   --ui-paper: #ffffff;
   --ui-canvas: #f5f7fb;
-  --ui-table: #3478dc;
-  --ui-table-deep: #285dbb;
+  --ui-table: #2d66c4;
+  --ui-table-deep: #2453a4;
   --ui-shadow: #17243b2e;
   --ui-shadow-dark: #17243b52;
   --ui-display-font: "Lilita One", "Nunito", sans-serif;
@@ -12743,4 +12743,80 @@ body.game-active .game-screen .opponent-back {
   border-color: #fff;
   background: #cf233e;
   box-shadow: 0 2px 0 #7b1429;
+}
+
+body #toast.toast,
+body.game-active #toast.toast {
+  width: max-content;
+  max-width: min(360px, calc(100vw - 28px));
+  max-height: 72px;
+  padding: 8px 12px;
+  overflow-y: auto;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  color: var(--ui-ink);
+  background: var(--ui-paper);
+  box-shadow: 0 6px 16px #17243b26;
+  font: 700 12px/1.35 var(--ui-body-font);
+  overflow-wrap: anywhere;
+}
+body #toast.toast.toast-special,
+body.game-active #toast.toast.toast-special {
+  border-color: #e1ba2c;
+  color: var(--ui-ink);
+  background: var(--ui-yellow);
+}
+
+#nav-play-button::before,
+#stats-button::before,
+#friends-button::before,
+#me-button::before {
+  display: none;
+  content: none;
+}
+.primary-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.primary-nav .nav-link .nav-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  place-items: center;
+}
+.primary-nav .nav-link .nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+@media (max-width: 760px) {
+  .topbar .primary-nav .nav-link {
+    display: grid;
+    grid-template-rows: 20px auto;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+  }
+}
+
+body.game-active .game-screen .table-surface {
+  background: linear-gradient(145deg, #2d66c4, #2453a4);
+}
+body.game-active .game-screen .player-area {
+  background: linear-gradient(180deg, #2555a8, #1d478f);
+}
+body.game-active .game-screen .hand {
+  justify-content: safe center;
+}
+@media (max-width: 760px) {
+  body.game-active .game-screen .hand {
+    justify-content: safe center;
+  }
 }

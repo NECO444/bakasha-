@@ -250,7 +250,7 @@ function finishLocalGame(winnerSeat) {
 function updateResultScore() {
   const progress = accountUser && accountUser.progress;
   document.querySelector("#result-score").textContent = progress
-    ? `Score: ${progress.wins} points · ${progress.xp} XP`
+    ? `Wins: ${progress.wins}`
     : "Sign in to save your online progress.";
 }
 
