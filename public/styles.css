@@ -11868,7 +11868,17 @@ main {
   .home-shortcuts { gap: 7px; }
   .home-shortcuts button { padding: 7px; }
   body.game-active .game-heading { grid-template-columns: 80px minmax(0, 1fr) 66px; }
-  body.game-active .game-heading .end-room-button { max-width: 37px; overflow: hidden; }
+  body.game-active .game-heading .back-button {
+    gap: 3px;
+    padding: 2px 3px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+  body.game-active .game-heading .end-room-button { max-width: 37px; overflow: visible; }
 }
 
 /* The existing home selectors are ID-scoped, so match their specificity. */
@@ -13321,4 +13331,89 @@ body.game-active .game-screen .table-surface .playing-card[data-suit="diamonds"]
 .suit-choice-red,
 .rule-icon.diamonds {
   color: var(--ui-red-dark);
+}
+
+body .account-prompt,
+body .setup-card h2,
+body .modal-card h2,
+body .game-heading h1,
+body .history-heading,
+body .home-resume-card h2,
+body .home-side-card h2 {
+  font-family: var(--ui-display-font);
+}
+body .account-prompt {
+  font-size: clamp(22px, 6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+body .eyebrow {
+  font-family: var(--ui-body-font);
+}
+body .primary-button,
+body .account-card .account-submit,
+body .secondary-button,
+body .account-tabs .account-tab,
+body .suit-option,
+body .text-button,
+body .back-button {
+  font-family: var(--ui-body-font);
+  font-weight: 800;
+}
+body .primary-button,
+body .account-card .account-submit {
+  min-height: 50px;
+  border: 2px solid #ffffffd9;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, #f36b71, var(--ui-red));
+  box-shadow: 0 4px 0 var(--ui-red-dark), 0 9px 18px var(--ui-shadow);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+body .primary-button:hover:not(:disabled),
+body .account-card .account-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 6px 0 var(--ui-red-dark), 0 12px 20px var(--ui-shadow);
+}
+body .primary-button:active:not(:disabled),
+body .account-card .account-submit:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ui-red-dark);
+}
+body .secondary-button,
+body .account-tabs .account-tab:not(.active) {
+  border: 2px solid var(--ui-line);
+  border-radius: 12px;
+  color: var(--ui-ink);
+  background: var(--ui-paper);
+  box-shadow: 0 3px 0 #cbd5e1;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+body .secondary-button:hover:not(:disabled),
+body .account-tabs .account-tab:not(.active):hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--ui-blue-light);
+  background: #f3f7ff;
+}
+body .secondary-button:active:not(:disabled),
+body .account-tabs .account-tab:not(.active):active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #cbd5e1;
+}
+body .account-tabs .account-tab.active {
+  border: 2px solid var(--ui-red-dark);
+  border-radius: 12px;
+  color: #fff;
+  background: var(--ui-red);
+  box-shadow: 0 3px 0 var(--ui-red-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .primary-button,
+  body .account-card .account-submit,
+  body .secondary-button,
+  body .account-tabs .account-tab {
+    transition: none;
+  }
 }

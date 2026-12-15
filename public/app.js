@@ -405,17 +405,14 @@ function createCardElement(card, options) {
   button.dataset.suit = card.suit;
   button.dataset.cardId = card.id;
   if (options.interactive) {
-    const playable = isPlayable(card);
     const gamePaused = onlineMode && Boolean(online.publicData?.paused);
     const turnBlocked = game.finished ||
       (onlineMode && (gamePaused || game.current !== onlineSeat || online.movePending)) ||
       (trainingMode && game.current !== 0);
     button.disabled = turnBlocked;
-    button.classList.toggle("is-playable", playable);
-    button.classList.toggle("is-unplayable", !playable);
     button.setAttribute("aria-disabled", String(turnBlocked));
     const description = card.rank === "JOKER" ? "Joker, draw four and change suit" : `${card.rank} of ${SUITS[card.suit].name}`;
-    button.setAttribute("aria-label", playable ? description : `${description}, not playable right now`);
+    button.setAttribute("aria-label", description);
     button.addEventListener("click", () => selectCard(options.index));
   }
   const corner = document.createElement("span");
