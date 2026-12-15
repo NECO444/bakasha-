@@ -13308,3 +13308,17 @@ body.game-active .game-screen .hand .playing-card:focus-visible:not(:disabled) {
     --fan-edge-space: 29px;
   }
 }
+
+.playing-card[data-suit="diamonds"] {
+  --card-accent: var(--ui-red);
+  --card-accent-shadow: var(--ui-red-dark);
+  --card-face-ink: var(--ui-paper);
+  color: var(--ui-red-dark);
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="diamonds"] {
+  color: var(--ui-red-dark);
+}
+.suit-choice-red,
+.rule-icon.diamonds {
+  color: var(--ui-red-dark);
+}

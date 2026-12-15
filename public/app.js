@@ -244,6 +244,7 @@ function cancelGameResultReveal() {
 
 function showGameResultAfterReveal(winner) {
   gameResultRevealPending = true;
+  showToast(`${winner} went out.`, 3500);
   gameResultRevealTimer = window.setTimeout(() => {
     gameResultRevealTimer = null;
     gameResultRevealPending = false;
@@ -394,7 +395,7 @@ function isPlayable(card) {
 }
 
 function getCardColor(suit) {
-  return { hearts: "red", spades: "blue", diamonds: "yellow", clubs: "green", wild: "wild" }[suit];
+  return { hearts: "red", spades: "blue", diamonds: "red", clubs: "green", wild: "wild" }[suit];
 }
 
 function createCardElement(card, options) {
@@ -603,7 +604,7 @@ function renderGame() {
   } else {
     elements.activeSuit.classList.remove("hidden");
     elements.activeSuit.textContent = SUITS[game.activeSuit].symbol;
-    elements.activeSuit.style.color = getCardColor(game.activeSuit) === "red" || getCardColor(game.activeSuit) === "yellow" ? "#e83f37" : getCardColor(game.activeSuit) === "blue" ? "#70a9f6" : "#6bcf9d";
+    elements.activeSuit.style.color = getCardColor(game.activeSuit) === "red" ? "#e83f37" : getCardColor(game.activeSuit) === "blue" ? "#70a9f6" : "#6bcf9d";
   }
   renderOpponents();
   if (game.current === viewIndex) {
@@ -1168,7 +1169,7 @@ function friendlyToastMessage(message) {
   return message;
 }
 
-function showToast(message) {
+function showToast(message, duration = 2300) {
   window.clearTimeout(toastTimer);
   if (/knocked!/i.test(message)) {
     elements.toast.classList.remove("visible", "toast-knock", "toast-special");
@@ -1179,7 +1180,7 @@ function showToast(message) {
   elements.toast.classList.remove("toast-knock");
   elements.toast.classList.toggle("toast-special", friendlyMessage !== message || /draw|skip|cancel/i.test(message));
   elements.toast.classList.add("visible");
-  toastTimer = window.setTimeout(() => elements.toast.classList.remove("visible"), 2300);
+  toastTimer = window.setTimeout(() => elements.toast.classList.remove("visible"), duration);
 }
 
 function openRules() {
