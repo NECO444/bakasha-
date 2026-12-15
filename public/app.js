@@ -688,12 +688,18 @@ function renderHand() {
   const hand = game.players[seat].hand
     .map((card, index) => ({ card, index }))
     .filter(({ card }) => !onlineMode || !online.optimisticCard || card.id !== online.optimisticCard.id);
+  const handCenter = (hand.length - 1) / 2;
+  const fanStep = hand.length > 1 ? Math.min(4, 24 / (hand.length - 1)) : 0;
   hand.forEach(({ card, index }, position) => {
     const cardElement = createCardElement(card, { interactive: true, index });
     cardElement.style.zIndex = String(position + 1);
     if (hand.length === 1 && !game.knocked?.[seat]) cardElement.disabled = true;
-    const spread = hand.length > 9 ? 0 : (index - (hand.length - 1) / 2) * 1.4;
+    const spread = (position - handCenter) * fanStep;
+    const centerLift = hand.length > 2
+      ? Math.round((1 - Math.abs(position - handCenter) / handCenter) * 8)
+      : 0;
     cardElement.style.setProperty("--tilt", `${spread}deg`);
+    cardElement.style.setProperty("--lift", `${-centerLift}px`);
     if (!previousCards.has(card.id)) {
       if (sameSeat) {
         cardElement.classList.add("card-draw-arrival");
@@ -847,7 +853,6 @@ function playCard(index, chosenSuit) {
     game.demandedSuit = null;
     game.freeSuitPlay = true;
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    showToast(`${player.name} canceled the Joker penalty. The next player may play anything.`);
     advanceTurn();
     return;
   }
@@ -857,7 +862,6 @@ function playCard(index, chosenSuit) {
     game.demandedSuit = null;
     takeCards(player, 2);
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    showToast(`${player.name} blocked 2 of the Joker penalty and drew 2.`);
     advanceTurn();
     return;
   }
@@ -865,7 +869,6 @@ function playCard(index, chosenSuit) {
     game.pending = 0;
     game.pendingType = null;
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    showToast(`${player.name} canceled the 2-card penalty.`);
     advanceTurn();
     return;
   }
@@ -900,7 +903,6 @@ function playCard(index, chosenSuit) {
   if (card.rank === "8") {
     game.combo = { lastCard: card, eightCount: 1 };
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    showToast("8 played. Add support or draw one.");
     renderGame();
     return;
   }
@@ -908,9 +910,6 @@ function playCard(index, chosenSuit) {
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
     if (game.players.length === 2) {
       if (player.hand.length > 0) game.jumpSupport = true;
-      showToast(player.hand.length === 0
-        ? "Jack played. Draw one on your next turn."
-        : "Jack played. Play another Jack or a card in the same suit, or draw one.");
       if (player.hand.length === 0) {
         renderGame();
         startTurnTimer();
@@ -918,29 +917,20 @@ function playCard(index, chosenSuit) {
       else renderGame();
       return;
     }
-    showToast("Jack played. The next player is skipped.");
     advanceTurn(2);
     return;
   }
-  let message = `Played.${reverseAfterSupport ? " The direction reversed." : ""}`;
   if (card.rank === "2") {
     game.pending = 2;
     game.pendingType = "draw-two";
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    message = "The next player must draw two.";
   } else if (card.rank === "JOKER") {
     game.pending = 4;
     game.pendingType = "draw-four";
     if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    message = "Joker! The next player must draw four.";
-  } else {
-    if (card.rank === "A") {
-      message = `Next suit: ${SUITS[chosenSuit].name}.`;
-      if (player.hand.length === 0) game.mustDrawSeat = game.current;
-    }
+  } else if (card.rank === "A" && player.hand.length === 0) {
+    game.mustDrawSeat = game.current;
   }
-  if (reverseAfterSupport) message += " The direction reversed.";
-  showToast(message);
   advanceTurn();
 }
 
@@ -992,25 +982,22 @@ function takeCards(player, count) {
   if (player.hand.length > 1) game.knocked[game.players.indexOf(player)] = false;
 }
 
-function drawCard(timedOut = false) {
+function drawCard() {
   if (!game || game.finished) return;
   if (onlineMode) {
     if (game.current === onlineSeat) {
-      showToast("Drawing card…");
       submitOnlineMove({ type: "draw" });
     }
     return;
   }
   playSound("draw");
   const player = game.players[game.current];
-  const prefix = timedOut ? `${player.name} ran out of time and drew` : `${player.name} draws`;
   if (game.mustDrawSeat === game.current) {
     game.combo = null;
     game.jumpSupport = false;
     game.freeSuitPlay = false;
     takeCards(player, 1);
     game.mustDrawSeat = null;
-    showToast(`${prefix} one card.`);
     advanceTurn();
     return;
   }
@@ -1021,27 +1008,23 @@ function drawCard(timedOut = false) {
     game.pending = 0;
     game.pendingType = null;
     game.freeSuitPlay = jokerPenalty;
-    showToast(`${prefix} ${amount}.`);
     advanceTurn();
     return;
   }
   if (game.combo) {
     game.combo = null;
     takeCards(player, 1);
-    showToast(`${prefix} one card. Turn passed.`);
     advanceTurn();
     return;
   }
   if (game.jumpSupport) {
     game.jumpSupport = false;
     takeCards(player, 1);
-    showToast(`${prefix} one card. Turn passed.`);
     advanceTurn();
     return;
   }
   game.freeSuitPlay = false;
   takeCards(player, 1);
-  showToast(`${prefix} a card.`);
   advanceTurn();
 }
 
@@ -1140,7 +1123,7 @@ function timeOutTurn() {
   }
   hideModal(elements.suitModal);
   game.stagedCardIndex = null;
-  drawCard(true);
+  drawCard();
 }
 
 function hideModal(element) {
@@ -2776,13 +2759,6 @@ function applyRoomSnapshot(snapshot) {
       }
     }
   }
-  const challengeJoiner = !first
-    && online.isHost
-    && previousData.isPublic
-    && previousData.status === "waiting"
-    && data.players.length > previousData.players.length
-    ? data.players.find((player) => !previousData.players.some((previousPlayer) => previousPlayer.name === player.name))
-    : null;
   online.clockOffset = data.serverNow - Date.now();
   online.version = data.version;
   online.publicData = data;
@@ -2824,15 +2800,6 @@ function applyRoomSnapshot(snapshot) {
     playSound("click");
   }
   if (!first && data.version !== previousData.version) {
-    if (!newChatMessages.length && challengeJoiner) {
-      showToast(`${challengeJoiner.name} answered your public challenge!`);
-    } else if (
-      !newChatMessages.length
-      && data.lastMessage
-      && data.lastMessage !== previousData.lastMessage
-    ) {
-      showToast(data.lastMessage);
-    }
     if (online.soundVersion !== data.version) {
       if (!newChatMessages.length && previousGame && nextGame) {
         const previousCard = previousGame.discard && previousGame.discard[0];
