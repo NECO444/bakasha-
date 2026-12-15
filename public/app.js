@@ -1330,9 +1330,6 @@ document.querySelector("#brand-home-link").addEventListener("click", (event) => 
 document.querySelector("#me-button")?.addEventListener("click", () => {
   document.querySelector("#account-button")?.click();
 });
-document.querySelector("#wallet-button")?.addEventListener("click", () => {
-  showToast("Wallet");
-});
 document.querySelector("#practice-shortcut")?.addEventListener("click", () => {
   document.querySelector("#training-game-button")?.click();
 });
@@ -1341,9 +1338,6 @@ document.querySelector("#rules-shortcut")?.addEventListener("click", () => {
 });
 document.querySelector("#leaders-shortcut")?.addEventListener("click", () => {
   openLeaderboard();
-});
-document.querySelector("#home-install-close")?.addEventListener("click", (event) => {
-  event.currentTarget.closest(".home-install")?.classList.add("hidden");
 });
 chatToggle.addEventListener("click", () => {
   const data = online.publicData;
@@ -1954,6 +1948,13 @@ function updateAccountUI(user) {
   const roomNameInput = document.querySelector("#account-username");
   updateStatsButton();
   accountButton.textContent = user ? user.username : "Sign in";
+  const setupTitle = document.querySelector("#setup-title");
+  const homeGreeting = document.querySelector("#home-greeting");
+  if (setupTitle) setupTitle.textContent = user?.username || "player";
+  if (homeGreeting) {
+    const hour = new Date().getHours();
+    homeGreeting.textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  }
   accountButton.title = user ? `Signed in as ${user.username}` : "Sign in or create an account";
   friendsButton.classList.remove("hidden");
   closeAccount.classList.toggle("hidden", !user);
