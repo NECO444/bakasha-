@@ -12928,3 +12928,39 @@ body .leaderboard-card .leaderboard-table td:nth-child(2) {
 body .leaderboard-card .leaderboard-table tr.is-current-player td:nth-child(2) {
   color: #17243b;
 }
+body .leaderboard-card .eyebrow,
+body .leaderboard-card h2,
+body .leaderboard-card > p,
+body .leaderboard-card .leaderboard-tab,
+body .leaderboard-card .leaderboard-table th,
+body .leaderboard-card .leaderboard-table td,
+body .leaderboard-card .leaderboard-empty,
+body .leaderboard-card .leaderboard-empty p,
+body .leaderboard-card .leaderboard-pinned,
+body .leaderboard-card .leaderboard-status,
+body .leaderboard-card .modal-close {
+  color: #17243b !important;
+}
+body .leaderboard-card .leaderboard-table tr.is-current-player td {
+  color: #17243b !important;
+  background: #e8f0ff;
+}
+body .leaderboard-card .leaderboard-pinned,
+body .leaderboard-card .leaderboard-empty {
+  border-color: #d5deed;
+  background: #f3f6fb;
+}
+#setup-screen .home-action-grid > #browse-games-button .home-action-icon {
+  border-color: #f1c2c7;
+  color: var(--ui-red-dark);
+  background: #fff0f1;
+}
+#setup-screen #browse-games-button .home-action-arrow {
+  color: #fff;
+  background: var(--ui-red);
+  box-shadow: 0 2px 0 var(--ui-red-dark);
+}
+#setup-screen .home-shortcuts button:nth-child(3) span {
+  color: var(--ui-red-dark);
+  background: #fff0f1;
+}
