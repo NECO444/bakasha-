@@ -2025,7 +2025,7 @@ body {
   z-index: 20 !important;
   transform: translateY(-18px) rotate(0) scale(1.055);
 }
-.card-flight { z-index: 25 !important; }
+.card-flight { z-index: 9999 !important; }
 .card-deal { will-change: transform, opacity; }
 .playing-card:active:not(:disabled) { transform: translateY(-12px) scale(.98); }
 #copy-invite-button { width: 100%; }
@@ -12288,4 +12288,68 @@ body.game-active .game-screen .table-surface .playing-card.is-unplayable {
     animation: none;
     background: var(--ui-red);
   }
+}
+
+.playing-card {
+  --card-accent: var(--ui-blue);
+  --card-accent-shadow: var(--ui-blue-dark);
+  --card-face-ink: var(--ui-paper);
+}
+.playing-card[data-suit="hearts"] {
+  --card-accent: var(--ui-red);
+  --card-accent-shadow: var(--ui-red-dark);
+}
+.playing-card[data-suit="diamonds"] {
+  --card-accent: var(--ui-yellow);
+  --card-accent-shadow: #d29d00;
+  --card-face-ink: var(--ui-ink);
+  color: var(--ui-ink);
+}
+.playing-card[data-suit="spades"] {
+  --card-accent: var(--ui-blue);
+  --card-accent-shadow: var(--ui-blue-dark);
+  color: var(--ui-blue-dark);
+}
+.playing-card[data-suit="clubs"] {
+  --card-accent: var(--ui-green);
+  --card-accent-shadow: var(--ui-green-dark);
+  color: var(--ui-green-dark);
+}
+.playing-card[data-suit="wild"] {
+  --card-accent: linear-gradient(135deg, var(--ui-blue) 0%, var(--ui-red) 38%, var(--ui-yellow) 70%, var(--ui-green) 100%);
+  --card-accent-shadow: var(--ui-blue-dark);
+}
+.playing-card .card-face,
+body.game-active .game-screen .table-surface .playing-card .card-face {
+  width: 58%;
+  height: auto;
+  aspect-ratio: 1.05;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 2px solid var(--ui-ink);
+  border-radius: 17px 8px 17px 8px;
+  color: var(--card-face-ink);
+  background: var(--card-accent);
+  box-shadow: 0 3px 0 var(--card-accent-shadow);
+  font-size: clamp(22px, 3.4vw, 36px);
+  line-height: 1;
+  text-shadow: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="hearts"],
+body.game-active .game-screen .table-surface .playing-card[data-suit="diamonds"] {
+  color: var(--ui-red-dark);
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="diamonds"] {
+  color: var(--ui-ink);
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="spades"] {
+  color: var(--ui-blue-dark);
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="clubs"] {
+  color: var(--ui-green-dark);
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="wild"] .card-face {
+  font-size: 24px;
 }

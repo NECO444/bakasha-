@@ -436,12 +436,14 @@ function animatePlayedCard(index) {
   document.body.append(flight);
   const moveX = targetRect.left + targetRect.width / 2 - (sourceRect.left + sourceRect.width / 2);
   const moveY = targetRect.top + targetRect.height / 2 - (sourceRect.top + sourceRect.height / 2);
+  const arcLift = Math.min(80, Math.abs(moveY) * 0.35);
   if (typeof flight.animate !== "function") {
     flight.remove();
     return;
   }
   const animation = flight.animate([
     { transform: "translate(0, 0) rotate(0deg) scale(1)" },
+    { transform: `translate(${moveX / 2}px, ${moveY / 2 - arcLift}px) rotate(110deg) scale(.94)` },
     { transform: `translate(${moveX}px, ${moveY}px) rotate(220deg) scale(.86)` },
   ], { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
   animation.onfinish = () => flight.remove();
