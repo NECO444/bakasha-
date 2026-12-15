@@ -13269,3 +13269,42 @@ body.game-active .game-screen .hand { padding-top: 18px; }
   body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
   body.game-active .game-screen .hand { min-height: 144px; }
 }
+
+body.game-active .game-screen .hand {
+  --fan-card-width: clamp(72px, 7.5vw, 94px);
+  --fan-card-height: clamp(104px, 11vw, 132px);
+  --fan-overlap: clamp(40px, 4.2vw, 50px);
+  --fan-edge-space: 44px;
+  align-items: flex-end;
+  gap: 0;
+  padding-right: var(--fan-edge-space);
+  padding-left: var(--fan-edge-space);
+  scroll-padding-inline: var(--fan-edge-space);
+}
+body.game-active .game-screen .hand .playing-card {
+  width: var(--fan-card-width);
+  height: var(--fan-card-height);
+  margin-left: calc(0px - var(--fan-overlap));
+  transform-origin: 50% 100%;
+}
+body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
+body.game-active .game-screen .hand .playing-card:hover:not(:disabled),
+body.game-active .game-screen .hand .playing-card:focus-visible:not(:disabled) {
+  transform: translateY(calc(var(--lift, 0px) - 13px)) rotate(var(--tilt, 0deg)) scale(1.05);
+}
+@media (max-width: 760px) {
+  body.game-active .game-screen .hand {
+    --fan-card-width: 76px;
+    --fan-card-height: 112px;
+    --fan-overlap: 42px;
+    --fan-edge-space: 36px;
+  }
+}
+@media (max-width: 390px) {
+  body.game-active .game-screen .hand {
+    --fan-card-width: 64px;
+    --fan-card-height: 92px;
+    --fan-overlap: 35px;
+    --fan-edge-space: 29px;
+  }
+}

@@ -255,7 +255,7 @@ function showGameResultAfterReveal(winner) {
     presentGameResult(winner);
     elements.rematchModal.classList.remove("hidden");
     elements.rematch.focus();
-  }, 1200);
+  }, 4000);
 }
 
 function finishLocalGame(winnerSeat) {
@@ -705,15 +705,14 @@ function renderHand() {
     .map((card, index) => ({ card, index }))
     .filter(({ card }) => !onlineMode || !online.optimisticCard || card.id !== online.optimisticCard.id);
   const handCenter = (hand.length - 1) / 2;
-  const fanStep = hand.length > 1 ? Math.min(6, 36 / (hand.length - 1)) : 0;
+  const maxFanAngle = hand.length > 1 ? Math.min(18, (hand.length - 1) * 3) : 0;
   hand.forEach(({ card, index }, position) => {
     const cardElement = createCardElement(card, { interactive: true, index });
     cardElement.style.zIndex = String(position + 1);
     if (hand.length === 1 && !game.knocked?.[seat]) cardElement.disabled = true;
-    const spread = (position - handCenter) * fanStep;
-    const centerLift = hand.length > 2
-      ? Math.round((1 - Math.abs(position - handCenter) / handCenter) * 8)
-      : 0;
+    const centeredPosition = handCenter > 0 ? (position - handCenter) / handCenter : 0;
+    const spread = centeredPosition * maxFanAngle;
+    const centerLift = hand.length > 2 ? 10 * (1 - centeredPosition ** 2) : 0;
     cardElement.style.setProperty("--tilt", `${spread}deg`);
     cardElement.style.setProperty("--lift", `${-centerLift}px`);
     if (!previousCards.has(card.id)) {
