@@ -10111,8 +10111,8 @@ body {
 
 /* BAKASHA home screen theme */
 :root {
-  --bakasha-blue: #2a50b2;
-  --bakasha-blue-dark: #203f8d;
+  --bakasha-blue: #25499f;
+  --bakasha-blue-dark: #1c3d85;
   --bakasha-red: #ef4d57;
   --bakasha-yellow: #ffd12b;
   --bakasha-green: #58cc02;
@@ -10604,9 +10604,9 @@ main {
 
 /* Unified BAKASHA visual system */
 :root {
-  --ui-blue: #2a50b2;
-  --ui-blue-light: #3f6bce;
-  --ui-blue-dark: #1e408f;
+  --ui-blue: #25499f;
+  --ui-blue-light: #3d66c4;
+  --ui-blue-dark: #1c3d85;
   --ui-red: #e94d58;
   --ui-red-dark: #b9303b;
   --ui-yellow: #ffd12b;
@@ -12819,4 +12819,112 @@ body.game-active .game-screen .hand {
   body.game-active .game-screen .hand {
     justify-content: safe center;
   }
+}
+
+body {
+  background: linear-gradient(145deg, #2a50a7, #203f8d);
+}
+#setup-screen .setup-card-head {
+  border: 1px solid #dce4ef;
+  box-shadow: 0 8px 18px #102d7038;
+}
+#setup-screen .home-action-grid {
+  gap: 12px;
+}
+#setup-screen .home-action-grid > .home-action-card {
+  min-height: 104px;
+  border: 1px solid #d5deed;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #1b3d82, 0 12px 22px #102d7038;
+}
+#setup-screen .home-action-grid > #one-v-one-button {
+  border-color: #e8c446;
+  color: var(--ui-ink);
+  background: var(--ui-yellow);
+  box-shadow: 0 5px 0 #a98917, 0 12px 22px #102d7038;
+}
+#setup-screen #one-v-one-button:hover:not(:disabled) {
+  color: var(--ui-ink);
+  background: #ffda4b;
+}
+#setup-screen #one-v-one-button .home-action-copy strong,
+#setup-screen #one-v-one-button .home-action-copy small,
+#setup-screen #one-v-one-button .home-action-arrow {
+  color: var(--ui-ink);
+}
+#setup-screen .home-action-grid > #one-v-one-button .home-action-icon {
+  border-color: #e3e8ef;
+  color: var(--ui-blue-dark);
+  background: #fff;
+}
+#setup-screen .home-action-grid > #browse-games-button {
+  border: 1px solid #d5deed;
+  box-shadow: 0 5px 0 #1b3d8266, 0 12px 22px #102d7038;
+}
+#setup-screen .home-action-grid > #browse-games-button .home-action-icon {
+  border-color: #e1e7f0;
+  color: var(--ui-blue-dark);
+  background: #edf2fb;
+}
+#setup-screen .game-mode-picker .game-mode-option,
+#setup-screen .game-mode-picker .training-mode-option {
+  border: 1px solid #d5deed;
+  box-shadow: 0 4px 0 #1b3d8255;
+}
+#setup-screen .home-more-heading { display: block; }
+#setup-screen .home-more-heading h3 {
+  margin: 0;
+  color: #eaf0ff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  text-transform: none;
+}
+#setup-screen .home-shortcuts button {
+  height: 108px;
+  padding: 11px;
+  border: 1px solid #d5deed;
+  border-radius: 16px;
+  color: var(--ui-ink);
+  background: #fff;
+  box-shadow: 0 5px 0 #1b3d8266, 0 12px 22px #102d7030;
+}
+#setup-screen .home-shortcuts button:nth-child(1),
+#setup-screen .home-shortcuts button:nth-child(2),
+#setup-screen .home-shortcuts button:nth-child(3) {
+  color: var(--ui-ink);
+  background: #fff;
+}
+#setup-screen .home-shortcuts button span {
+  border: 0;
+  color: var(--ui-blue-dark);
+  background: #edf2fb;
+}
+#setup-screen .home-shortcuts button:nth-child(2) span { background: #fff4d1; }
+#setup-screen .home-shortcuts button:nth-child(3) span { background: #e8f5ed; }
+
+@media (max-width: 760px) {
+  #setup-screen .home-resume-card,
+  #setup-screen .home-action-grid,
+  #setup-screen .home-shortcuts,
+  #setup-screen .home-more-heading,
+  #setup-screen .game-mode-picker,
+  #setup-screen .group-game-options {
+    grid-row: auto;
+  }
+  #setup-screen .home-shortcuts { grid-column: 1; margin-top: 2px; }
+  #setup-screen .home-more-heading { display: block; margin-top: 2px; }
+  #setup-screen .home-shortcuts button { height: 86px; padding: 7px; }
+  #setup-screen .home-shortcuts button span { width: 28px; height: 28px; }
+  #setup-screen .home-shortcuts button strong { margin-top: 5px; font-size: 15px; }
+  #setup-screen .home-shortcuts button small { font-size: 10px; }
+}
+
+body .leaderboard-card .leaderboard-table td:nth-child(2) {
+  color: #17243b;
+  font-size: 13px;
+  font-weight: 800;
+}
+body .leaderboard-card .leaderboard-table tr.is-current-player td:nth-child(2) {
+  color: #17243b;
 }

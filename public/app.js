@@ -56,6 +56,8 @@ let onlineMode = false;
 let onlineSeat = -1;
 let trainingMode = false;
 let trainingTurnTimer = null;
+let gameResultRevealTimer = null;
+let gameResultRevealPending = false;
 let accountUser = null;
 let accountMode = "login";
 let pendingInviteRoom = null;
@@ -146,6 +148,7 @@ function startTrainingGame() {
 }
 
 function dealGame(names, options = {}) {
+  cancelGameResultReveal();
   window.clearTimeout(trainingTurnTimer);
   trainingTurnTimer = null;
   renderedHandSeat = null;
@@ -224,13 +227,35 @@ function completeLocalOut(seat) {
   const survivors = game.players
     .map((player, index) => index)
     .filter((index) => !game.eliminated[index]);
-  showToast(`${game.players[eliminatedSeat].name} is eliminated.`);
   if (survivors.length === 1) {
     finishLocalGame(survivors[0]);
     return true;
   }
+  showToast(`${game.players[eliminatedSeat].name} is eliminated.`);
   startPlayoffRound(survivors);
   return true;
+}
+
+function cancelGameResultReveal() {
+  window.clearTimeout(gameResultRevealTimer);
+  gameResultRevealTimer = null;
+  gameResultRevealPending = false;
+}
+
+function showGameResultAfterReveal(winner) {
+  gameResultRevealPending = true;
+  gameResultRevealTimer = window.setTimeout(() => {
+    gameResultRevealTimer = null;
+    gameResultRevealPending = false;
+    if (!game?.finished || game.winner !== winner || elements.game.classList.contains("hidden")) {
+      if (game) renderGame();
+      return;
+    }
+    renderGame();
+    presentGameResult(winner);
+    elements.rematchModal.classList.remove("hidden");
+    elements.rematch.focus();
+  }, 1200);
 }
 
 function finishLocalGame(winnerSeat) {
@@ -240,11 +265,9 @@ function finishLocalGame(winnerSeat) {
   trainingTurnTimer = null;
   window.clearInterval(turnTimer);
   turnTimer = null;
+  showGameResultAfterReveal(game.winner);
   renderGame();
-  presentGameResult(game.winner);
   document.querySelector("#rematch-status").textContent = "Last player standing wins the playoff.";
-  elements.rematchModal.classList.remove("hidden");
-  elements.rematch.focus();
 }
 
 function updateResultScore() {
@@ -493,7 +516,7 @@ function animateDrawnCard(cardElement) {
 
 function renderGame() {
   if (!game) return;
-  document.body.classList.toggle("game-active", !game.finished);
+  document.body.classList.toggle("game-active", !game.finished || gameResultRevealPending);
   const liveOnlineGame = onlineMode && !game.finished;
   chatToggle.classList.toggle("hidden", !onlineMode);
   chatToggle.disabled = !liveOnlineGame;
@@ -528,7 +551,8 @@ function renderGame() {
     ? `Draw ${game.pending} penalty cards`
     : game.mustDrawSeat === game.current ? "Draw one card" : "Draw a card");
   elements.drawPile.classList.toggle("is-drawing", online.movePending && online.pendingAction === "draw");
-  elements.drawPile.disabled = (onlineMode && (game.current !== onlineSeat || online.movePending))
+  elements.drawPile.disabled = game.finished
+    || (onlineMode && (game.current !== onlineSeat || online.movePending))
     || (trainingMode && game.current !== 0);
   elements.supportAlert.classList.toggle("hidden", !game.combo && !game.jumpSupport);
   const isViewerTurn = onlineMode
@@ -707,7 +731,7 @@ function updateMessage() {
   const turnLabel = isViewerTurn ? "Your turn" : `${player.name}’s turn`;
   elements.hint.textContent = "";
   if (game.finished) {
-    elements.message.textContent = `${game.winner} wins!`;
+    elements.message.textContent = gameResultRevealPending ? "" : `${game.winner} wins!`;
     return;
   }
   if (onlineMode && !isViewerTurn) {
@@ -1222,6 +1246,7 @@ elements.rematch.addEventListener("click", async () => {
 });
 document.querySelector("#close-suit").addEventListener("click", cancelSuitSelection);
 function returnToSetup() {
+  cancelGameResultReveal();
   hideOptimisticConnection();
   window.clearInterval(turnTimer);
   turnTimer = null;
@@ -2975,6 +3000,8 @@ function renderOnlineGame() {
     timeLeft: Math.max(0, Math.ceil((turnDeadline - Date.now()) / 1000)),
     stagedCardIndex: previous ? previous.stagedCardIndex : null,
   };
+  if (game.finished && !wasFinished) showGameResultAfterReveal(game.winner);
+  else if (!game.finished) cancelGameResultReveal();
   document.querySelector("#mode-label").textContent = "Online game";
   document.querySelector("#round-mode-label").textContent = data.players.length > 2 ? "GROUP QUEST" : "ONLINE DUEL";
   elements.setup.classList.add("hidden");
@@ -2993,9 +3020,6 @@ function renderOnlineGame() {
   if (game.finished && !wasFinished) {
     window.clearInterval(turnTimer);
     turnTimer = null;
-    presentGameResult(game.winner);
-    elements.rematchModal.classList.remove("hidden");
-    elements.rematch.focus();
     void refreshAccountProgress()
       .then(() => updateResultScore())
       .catch((error) => showToast(onlineErrorMessage(error)));
