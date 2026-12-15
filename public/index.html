@@ -203,6 +203,7 @@
               <button class="icon-button" id="game-rules-button" type="button" aria-label="How to play">?</button>
             </div>
           </div>
+          <p class="game-pause-banner hidden" id="game-pause-banner" role="status" aria-live="polite"></p>
           <div class="table-surface">
             <div class="opponents" id="opponents"></div>
             <div class="reaction-floats" id="reaction-floats" aria-hidden="true"></div>
@@ -247,12 +248,11 @@
           </div>
           <section class="game-chat hidden" id="game-chat" aria-label="Game chat" hidden>
             <div class="game-chat-heading">
-              <div><h2>Table chat</h2><p>Only players at this table can see these messages.</p></div>
+              <div><h2>Messages</h2></div>
               <div class="game-chat-tools">
                 <div class="game-invite-actions">
                   <button class="secondary-button" type="button" data-share-invite>Share</button>
                 </div>
-                <span class="chat-live-label"><span></span> LIVE</span>
               </div>
             </div>
             <div class="game-reactions" id="game-reactions" role="group" aria-label="Send a live reaction">

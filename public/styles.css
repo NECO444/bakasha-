@@ -4353,6 +4353,36 @@ body {
 .game-chat-heading p, .chat-empty, .chat-status, .chat-message-meta time { color: var(--muted); }
 .chat-live-label, .chat-message-meta strong { color: var(--palette-cream); }
 .chat-live-label span { background: var(--palette-orange); box-shadow: 0 0 8px #ffa62b88; }
+
+.game-pause-banner {
+  margin: 0 0 10px;
+  padding: 9px 14px;
+  border: 1px solid #ff8c8277;
+  border-radius: 999px;
+  color: #ffe2df;
+  background: #651f32e8;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.opponent-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+.opponent-presence::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  content: "";
+}
+.opponent-presence.is-online { color: #a9e3bb; }
+.opponent-presence.is-online::before { background: #62d68a; box-shadow: 0 0 7px #62d68a88; }
+.opponent-presence.is-offline { color: #ffaaa3; }
+.opponent-presence.is-offline::before { background: #ff7268; box-shadow: 0 0 7px #ff726888; }
 .chat-messages { border-color: var(--line); background: #193969; }
 .chat-message { border-color: #527bb8; color: #fff; background: #244a83; }
 .chat-message.is-own-message { border-color: var(--palette-sky); background: #2e5aa7; }
@@ -12727,6 +12757,183 @@ body select {
   body.game-active .game-screen .player-area {
     padding-bottom: max(44px, env(safe-area-inset-bottom));
   }
+}
+
+body.game-active .game-screen .game-chat {
+  border: 1px solid #dfe5ec;
+  border-radius: 18px;
+  color: #233247;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(17, 34, 55, .2);
+  animation: none;
+}
+body.game-active .game-screen .game-chat .game-chat-heading {
+  min-height: 0;
+  margin: 0 0 8px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid #edf0f4;
+}
+body.game-active .game-screen .game-chat .game-chat-heading h2 {
+  color: #233247;
+  font-size: 15px;
+}
+body.game-active .game-screen .game-chat .game-chat-heading h2::before {
+  display: none;
+  content: none;
+}
+body.game-active .game-screen .game-chat .game-chat-tools .secondary-button {
+  min-height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  color: #1685f8;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11px;
+}
+body.game-active .game-screen .game-chat .game-chat-tools .secondary-button:hover {
+  color: #0969c8;
+  background: #f1f7ff;
+}
+body.game-active .game-screen .game-chat .chat-live-label { display: none; }
+body.game-active .game-screen .game-chat .chat-messages {
+  min-height: 120px;
+  max-height: min(290px, calc(100vh - 260px));
+  gap: 8px;
+  padding: 8px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  scrollbar-color: #cbd4df transparent;
+}
+body.game-active .game-screen .game-chat .chat-empty,
+body.game-active .game-screen .game-chat .chat-status {
+  color: #7a8797;
+}
+body.game-active .game-screen .game-chat .chat-status { display: none; }
+body.game-active .game-screen .game-chat .chat-message {
+  display: flex;
+  width: fit-content;
+  max-width: 84%;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 17px 17px 17px 5px;
+  color: #233247;
+  background: #edf0f4;
+  box-shadow: none;
+}
+body.game-active .game-screen .game-chat .chat-message.is-own-message {
+  align-self: flex-end;
+  border-radius: 17px 17px 5px 17px;
+  color: #fff;
+  background: #1685f8;
+}
+body.game-active .game-screen .game-chat .chat-message-meta {
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+body.game-active .game-screen .game-chat .chat-message-meta strong {
+  color: #58677b;
+  font-size: 9px;
+}
+body.game-active .game-screen .game-chat .chat-message-meta time {
+  color: #8490a0;
+  font-size: 8px;
+}
+body.game-active .game-screen .game-chat .chat-message.is-own-message .chat-message-meta time {
+  color: #e4f2ff;
+}
+body.game-active .game-screen .game-chat .chat-message > p {
+  color: #233247;
+  font-size: 12px;
+  line-height: 1.4;
+}
+body.game-active .game-screen .game-chat .chat-message.is-own-message > p {
+  color: #fff;
+}
+body.game-active .game-screen .game-chat .game-reactions:not(.hidden) {
+  position: static;
+  top: auto;
+  left: auto;
+  z-index: auto;
+  justify-content: flex-start;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.game-active .game-screen .game-chat .game-reactions {
+  gap: 6px;
+  padding: 0 0 8px;
+  border: 0;
+}
+body.game-active .game-screen .game-chat .game-reactions button {
+  min-width: 30px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 7px;
+  border: 1px solid #e2e7ee;
+  border-radius: 999px;
+  color: #526176;
+  background: #f7f8fa;
+  box-shadow: none;
+}
+body.game-active .game-screen .game-chat .game-reactions button:hover:not(:disabled) {
+  color: #0969c8;
+  background: #edf5ff;
+}
+body.game-active .game-screen .game-chat .chat-form {
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0 0;
+  border: 0;
+}
+body.game-active .game-screen .game-chat .chat-input,
+body.game-active .game-screen .game-chat textarea.chat-input {
+  min-height: 40px;
+  max-height: 88px;
+  padding: 9px 14px;
+  border: 1px solid #d9e0e8;
+  border-radius: 22px;
+  color: #233247;
+  background: #fff;
+  font-size: 12px;
+  box-shadow: none;
+}
+body.game-active .game-screen .game-chat .chat-input::placeholder {
+  color: #8995a4;
+}
+body.game-active .game-screen .game-chat .chat-input:focus {
+  border-color: #1685f8;
+  outline: 3px solid #1685f826;
+  background: #fff;
+  box-shadow: none;
+}
+body.game-active .game-screen .game-chat .chat-send {
+  width: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #1685f8;
+  box-shadow: none;
+  font-size: 0;
+  transform: none;
+}
+body.game-active .game-screen .game-chat .chat-send::before {
+  content: "\2191";
+  font-size: 19px;
+}
+body.game-active .game-screen .game-chat .chat-send:hover:not(:disabled) {
+  background: #0969c8;
+  transform: none;
+}
+body.game-active .game-screen .game-chat .chat-send:disabled {
+  opacity: .5;
 }
 
 body.game-active .game-screen .back-card {

@@ -66,6 +66,51 @@ test("full room flow: create, join, start, play, privacy, reconnect", async () =
   assert.equal(retried.publicData.version, moved.publicData.version, "retrying the same action id must not apply twice");
 });
 
+test("offline players pause online games until they reconnect", async () => {
+  const host = await createTestAccount("pause_host");
+  const guest = await createTestAccount("pause_guest");
+  const created = await handleCreate({ request: accountRequest("/api/rooms", host), body: {} });
+  const joined = await handleJoin({
+    request: req(created.roomCode, "join", null, guest),
+    body: {},
+  });
+  const started = await handleStart({
+    request: req(created.roomCode, "start", created.token, host),
+  });
+  const room = await loadRoom(created.roomCode);
+  const originalTurnStartedAt = Date.now() - 20_000;
+  room.game.turnStartedAt = originalTurnStartedAt;
+  room.players[0].lastSeenAt = Date.now();
+  room.players[1].lastSeenAt = Date.now() - 31_000;
+  await saveRoom(created.roomCode, room);
+
+  const paused = await handleState({
+    request: req(created.roomCode, "state", created.token, host),
+  });
+  assert.equal(paused.publicData.paused, true);
+  assert.equal(paused.publicData.players[1].online, false);
+  assert.equal(paused.publicData.game.turnStartedAt, originalTurnStartedAt);
+  await assert.rejects(
+    handleAction({
+      request: req(created.roomCode, "action", created.token, host),
+      body: { type: "draw", actionId: "paused-draw" },
+    }),
+    (error) => error.status === 409 && error.message.includes("paused"),
+  );
+
+  const reconnected = await handleJoin({
+    request: req(created.roomCode, "join", null, guest),
+    body: { token: joined.token },
+  });
+  assert.equal(reconnected.publicData.paused, false);
+  assert.equal(reconnected.publicData.players[1].online, true);
+  assert.equal(
+    reconnected.publicData.game.turnStartedAt,
+    originalTurnStartedAt + reconnected.publicData.serverNow - paused.publicData.pausedAt,
+  );
+  assert.equal(started.publicData.paused, false);
+});
+
 test("room access requires a signed-in account", async () => {
   await assert.rejects(handleCreate({ request: accountRequest("/api/rooms"), body: { name: "Guest" } }), (e) => e.status === 401);
   await assert.rejects(handleState({ request: req("2345", "state", "token") }), (e) => e.status === 401);

@@ -405,8 +405,9 @@ function createCardElement(card, options) {
   button.dataset.cardId = card.id;
   if (options.interactive) {
     const playable = isPlayable(card);
+    const gamePaused = onlineMode && Boolean(online.publicData?.paused);
     const turnBlocked = game.finished ||
-      (onlineMode && (game.current !== onlineSeat || online.movePending)) ||
+      (onlineMode && (gamePaused || game.current !== onlineSeat || online.movePending)) ||
       (trainingMode && game.current !== 0);
     button.disabled = turnBlocked;
     button.classList.toggle("is-playable", playable);
@@ -516,6 +517,7 @@ function animateDrawnCard(cardElement) {
 
 function renderGame() {
   if (!game) return;
+  const gamePaused = onlineMode && Boolean(online.publicData?.paused);
   document.body.classList.toggle("game-active", !game.finished || gameResultRevealPending);
   const liveOnlineGame = onlineMode && !game.finished;
   chatToggle.classList.toggle("hidden", !onlineMode);
@@ -532,9 +534,11 @@ function renderGame() {
   const viewIndex = onlineMode ? onlineSeat : trainingMode ? 0 : game.current;
   const player = game.players[viewIndex];
   elements.currentName.textContent = player.name;
-  elements.currentCaption.textContent = trainingMode
-    ? "YOUR HAND"
-    : onlineMode && game.current === onlineSeat ? "YOUR TURN" : "YOUR HAND";
+  elements.currentCaption.textContent = gamePaused
+    ? "GAME PAUSED"
+    : trainingMode
+      ? "YOUR HAND"
+      : onlineMode && game.current === onlineSeat ? "YOUR TURN" : "YOUR HAND";
   elements.avatar.textContent = player.name.trim().charAt(0).toUpperCase();
   elements.avatar.style.color = PLAYER_COLORS[viewIndex % PLAYER_COLORS.length];
   const ownReaction = online.recentReactions.get(onlineSeat);
@@ -543,15 +547,18 @@ function renderGame() {
   ownReactionElement.classList.toggle("hidden", !ownReaction);
   elements.handCount.textContent = `${player.hand.length} ${player.hand.length === 1 ? "card" : "cards"}`;
   elements.turnNumber.textContent = onlineMode ? `TURN ${game.turns}` : `ROUND ${game.round} · TURN ${game.turns}`;
-  elements.timer.classList.toggle("timer-warning", game.timeLeft <= 10 && !game.finished);
+  elements.timer.classList.toggle("timer-warning", game.timeLeft <= 10 && !game.finished && !gamePaused);
   elements.clock.textContent = game.finished ? "—" : String(game.timeLeft);
-  elements.timer.setAttribute("aria-label", game.finished ? "Game over" : `${game.timeLeft} seconds remaining`);
+  elements.timer.setAttribute("aria-label", game.finished
+    ? "Game over"
+    : gamePaused ? `Game paused with ${game.timeLeft} seconds remaining` : `${game.timeLeft} seconds remaining`);
   elements.pileCount.textContent = `${game.deckCount === undefined ? game.deck.length : game.deckCount} LEFT`;
   elements.drawPile.setAttribute("aria-label", game.pending > 0
     ? `Draw ${game.pending} penalty cards`
     : game.mustDrawSeat === game.current ? "Draw one card" : "Draw a card");
   elements.drawPile.classList.toggle("is-drawing", online.movePending && online.pendingAction === "draw");
   elements.drawPile.disabled = game.finished
+    || gamePaused
     || (onlineMode && (game.current !== onlineSeat || online.movePending))
     || (trainingMode && game.current !== 0);
   elements.supportAlert.classList.toggle("hidden", !game.combo && !game.jumpSupport);
@@ -560,7 +567,7 @@ function renderGame() {
     : trainingMode
       ? game.current === 0
       : true;
-  elements.turnIndicator.classList.toggle("is-your-turn", isViewerTurn && !game.finished);
+  elements.turnIndicator.classList.toggle("is-your-turn", isViewerTurn && !game.finished && !gamePaused);
   elements.turnIndicator.querySelector("span").textContent = game.direction === 1 ? "↻" : "↺";
   const previousDiscard = elements.discard.lastElementChild;
   const visibleTopCard = online.optimisticCard || topCard();
@@ -628,6 +635,15 @@ function renderOpponents() {
     const name = document.createElement("span");
     name.className = "opponent-name";
     name.textContent = player.name;
+    opponent.append(name);
+    if (onlineMode) {
+      const isOnline = Boolean(online.publicData?.players[index]?.online);
+      const presence = document.createElement("span");
+      presence.className = `opponent-presence ${isOnline ? "is-online" : "is-offline"}`;
+      presence.textContent = isOnline ? "Online" : "Offline";
+      presence.setAttribute("aria-label", `${player.name} is ${isOnline ? "online" : "offline"}`);
+      opponent.append(presence);
+    }
     const cardRow = document.createElement("div");
     cardRow.className = "opponent-cards";
     for (let cardIndex = 0; cardIndex < Math.min(player.hand.length, 7); cardIndex += 1) {
@@ -643,7 +659,7 @@ function renderOpponents() {
       : game.roundOut?.[index]
         ? "Round safe"
         : `${player.hand.length} ${player.hand.length === 1 ? "card" : "cards"}`;
-    opponent.append(name, cardRow, count);
+    opponent.append(cardRow, count);
     elements.opponents.append(opponent);
   });
 }
@@ -1036,6 +1052,7 @@ function startTurnTimer() {
     game.turnDeadline = game.turnStartedAt + 60000;
   }
   updateTurnTimer();
+  if (onlineMode && online.publicData?.paused) return;
   turnTimer = window.setInterval(updateTurnTimer, 250);
 }
 
@@ -1099,6 +1116,10 @@ function updateTurnTimer() {
     turnTimer = null;
     return;
   }
+  if (onlineMode && online.publicData?.paused) {
+    elements.clock.textContent = String(game.timeLeft);
+    return;
+  }
   game.timeLeft = Math.max(0, Math.ceil((game.turnDeadline - Date.now()) / 1000));
   elements.clock.textContent = String(game.timeLeft);
   elements.timer.classList.toggle("timer-warning", game.timeLeft <= 10);
@@ -1111,7 +1132,7 @@ function updateTurnTimer() {
 }
 
 function timeOutTurn() {
-  if (!game || game.finished) return;
+  if (!game || game.finished || (onlineMode && online.publicData?.paused)) return;
   if (onlineMode) {
     if (online.movePending) {
       retryTimeoutSoon();
@@ -2736,6 +2757,9 @@ function applyRoomSnapshot(snapshot) {
   const previousData = online.publicData;
   const first = !online.publicData;
   const changed = first || data.version !== online.version;
+  const presenceChanged = first || data.players.some((player, index) =>
+    player.online !== previousData?.players[index]?.online
+  );
   const previousChatIds = new Set((previousData?.chatMessages || []).map((message) => message.id));
   const newChatMessages = first
     ? []
@@ -2766,6 +2790,7 @@ function applyRoomSnapshot(snapshot) {
   online.seat = snapshot.seat;
   online.isHost = snapshot.seat === 0;
   updateRoomLobby(data);
+  if (data.game) updateGamePauseBanner(data);
   if (
     online.isHost
     && data.status === "waiting"
@@ -2775,7 +2800,10 @@ function applyRoomSnapshot(snapshot) {
     setOnlineStatus("Your friend is here. Starting the game…");
     void startOnlineGame();
   }
-  if (!changed) return;
+  if (!changed) {
+    if (presenceChanged && data.game) renderOpponents();
+    return;
+  }
   if (!first && data.players.length > previousData.players.length) playSound("join");
   if (previousGame && nextGame) {
     const sameRound = previousGame.round === nextGame.round;
@@ -2833,6 +2861,19 @@ function applyRoomSnapshot(snapshot) {
         ? `Game ready. Share the invite with ${data.maxPlayers > 2 ? "your group" : "your friend"}.`
         : "Joined. Waiting for the host to start.");
   }
+}
+
+function updateGamePauseBanner(data) {
+  const banner = document.querySelector("#game-pause-banner");
+  const paused = data.paused === true;
+  banner.classList.toggle("hidden", !paused);
+  if (!paused) {
+    banner.textContent = "";
+    return;
+  }
+  const offlineNames = data.players.filter((player) => !player.online).map((player) => player.name);
+  const players = offlineNames.length ? offlineNames.join(", ") : "a player";
+  banner.textContent = `Game paused · waiting for ${players} to reconnect.`;
 }
 
 function updateRoomLobby(data) {
@@ -2919,7 +2960,8 @@ function renderChatMessages(messages) {
     time.textContent = new Date(message.sentAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     const text = document.createElement("p");
     text.textContent = message.text;
-    meta.append(name, time);
+    if (message.seat !== online.seat) meta.append(name);
+    meta.append(time);
     item.append(meta, text);
     list.append(item);
   }
@@ -2955,7 +2997,10 @@ function renderOnlineGame() {
   if (!previous || previous.turnStartedAt !== state.turnStartedAt) online.timeoutSentAt = null;
   onlineSeat = online.seat;
   onlineMode = true;
-  const turnDeadline = state.turnStartedAt + 60000 - online.clockOffset;
+  const pausedDuration = data.paused && Number.isFinite(data.pausedAt)
+    ? Math.max(0, data.serverNow - data.pausedAt)
+    : 0;
+  const turnDeadline = state.turnStartedAt + 60000 - online.clockOffset + pausedDuration;
   game = {
     ...state,
     players: data.players.map((player, index) => ({
