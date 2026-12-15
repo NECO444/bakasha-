@@ -12964,3 +12964,89 @@ body .leaderboard-card .leaderboard-empty {
   color: var(--ui-red-dark);
   background: #fff0f1;
 }
+
+body:not(.game-active) {
+  background-color: #101c2a;
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(35, 104, 95, .34), transparent 34rem),
+    radial-gradient(ellipse at 88% 82%, rgba(44, 71, 96, .3), transparent 36rem),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ctext x='14' y='42' fill='%23c9fff1' fill-opacity='.045' font-family='Georgia' font-size='28'%3E%E2%99%A0%3C/text%3E%3Ctext x='110' y='128' fill='%23c9fff1' fill-opacity='.045' font-family='Georgia' font-size='28'%3E%E2%99%A6%3C/text%3E%3C/svg%3E"),
+    linear-gradient(145deg, #101c2a, #0b1522);
+  background-size: auto, auto, 180px 180px, auto;
+}
+#setup-screen:not(.hidden) {
+  background: radial-gradient(ellipse at 50% 40%, rgba(31, 108, 99, .14), transparent 22rem);
+}
+#setup-screen .setup-card-head {
+  border-color: #d7e8e2;
+  border-left: 4px solid #287f72;
+  background: linear-gradient(135deg, #fffdf6, #eef7f3);
+  box-shadow: 0 8px 18px rgba(3, 18, 30, .24);
+}
+#setup-screen .home-hero-eyebrow { color: #287f72; }
+#setup-screen .home-more-heading h3 { color: #e8f3ef; }
+#setup-screen .home-action-grid > #one-v-one-button {
+  border-color: #ffaaa2;
+  color: #fff;
+  background: linear-gradient(145deg, #f16d63, #d74e4a);
+  box-shadow: 0 5px 0 #9f393a, 0 12px 22px rgba(3, 18, 30, .3);
+}
+#setup-screen #one-v-one-button:hover:not(:disabled) {
+  color: #fff;
+  background: linear-gradient(145deg, #f77c70, #df5952);
+}
+#setup-screen .home-action-grid > #one-v-one-button .home-action-copy strong,
+#setup-screen .home-action-grid > #one-v-one-button .home-action-copy small,
+#setup-screen .home-action-grid > #one-v-one-button .home-action-arrow {
+  color: #fff !important;
+}
+#setup-screen .home-action-grid > #one-v-one-button .home-action-icon {
+  border-color: rgba(255, 255, 255, .7);
+  color: #fff;
+  background: rgba(255, 255, 255, .17);
+}
+#setup-screen .home-action-grid > #browse-games-button {
+  border-color: #b7dcd3;
+  box-shadow: 0 5px 0 #194b49, 0 12px 22px rgba(3, 18, 30, .28);
+}
+#setup-screen .home-action-grid > #browse-games-button .home-action-icon {
+  border-color: #b7dcd3;
+  color: #17675e;
+  background: #e5f4ee;
+}
+#setup-screen .home-action-grid > #browse-games-button .home-action-arrow {
+  color: #17675e;
+  background: #e5f4ee;
+  box-shadow: 0 2px 0 #b7dcd3;
+}
+#setup-screen .game-mode-picker .game-mode-option {
+  border-color: #c7e2d9;
+  color: #183a3b;
+  background: #e5f3ef;
+  box-shadow: 0 4px 0 #174b48;
+}
+#setup-screen .game-mode-picker .training-mode-option {
+  border-color: #f0d7c6;
+  color: #493536;
+  background: #fff3e9;
+  box-shadow: 0 4px 0 #674344;
+}
+#setup-screen .game-mode-picker .game-mode-option strong { color: inherit; }
+#setup-screen .game-mode-picker .game-mode-option span { color: #56696a; }
+#setup-screen .home-shortcuts button {
+  border-color: #e6e3d9;
+  background: #fffdf6;
+  box-shadow: 0 5px 0 #173b3c, 0 12px 22px rgba(3, 18, 30, .25);
+}
+#setup-screen .home-shortcuts button span {
+  color: #17675e;
+  background: #e5f4ee;
+}
+#setup-screen .home-shortcuts button:nth-child(2) span {
+  color: #795c1c;
+  background: #fff2cc;
+}
+#setup-screen .home-shortcuts button:nth-child(3) span {
+  color: #b9303b;
+  background: #fff0f1;
+}
