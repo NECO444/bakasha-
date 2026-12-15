@@ -12642,7 +12642,7 @@ body select {
   #setup-screen .home-action-grid > .home-action-card .home-action-copy { grid-column: auto; }
   #setup-screen .home-action-grid > .home-action-card .home-action-arrow { grid-column: auto; }
   body.game-active .game-screen .hand {
-    min-height: 118px;
+    min-height: 132px;
     justify-content: flex-start;
     padding: 8px 6px 12px;
     scroll-padding-inline: 6px;
@@ -12651,17 +12651,17 @@ body select {
     scrollbar-color: #ffffffa6 #ffffff20;
   }
   body.game-active .game-screen .hand .playing-card {
-    width: 68px;
-    height: 98px;
-    margin-left: -18px;
+    width: 76px;
+    height: 112px;
+    margin-left: -20px;
     scroll-snap-align: center;
   }
   body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
-  body.game-active .game-screen .card-corner { top: 4px; left: 4px; font-size: 9px; }
-  body.game-active .game-screen .card-corner-bottom { top: auto; right: 4px; bottom: 4px; left: auto; }
-  body.game-active .game-screen .card-suit { font-size: 10px; }
-  body.game-active .game-screen .card-face { font-size: 24px; }
-  body.game-active .game-screen .playing-card[data-suit="wild"] .card-face { font-size: 20px; }
+  body.game-active .game-screen .card-corner { top: 5px; left: 5px; font-size: 10px; }
+  body.game-active .game-screen .card-corner-bottom { top: auto; right: 5px; bottom: 5px; left: auto; }
+  body.game-active .game-screen .card-suit { font-size: 12px; }
+  body.game-active .game-screen .card-face { font-size: 28px; }
+  body.game-active .game-screen .playing-card[data-suit="wild"] .card-face { font-size: 24px; }
 
   .leaderboard-page:not(.hidden) {
     z-index: 40;
@@ -12720,7 +12720,7 @@ body select {
 
 @media (max-width: 340px) {
   body.game-active .game-screen .hand { padding-right: 4px; padding-left: 4px; }
-  body.game-active .game-screen .hand .playing-card { margin-left: -18px; }
+  body.game-active .game-screen .hand .playing-card { margin-left: -20px; }
 }
 
 @media (max-width: 760px) {
@@ -12731,8 +12731,8 @@ body select {
 
 body.game-active .game-screen .back-card {
   border-color: #fff;
-  background: #9f2037;
-  box-shadow: 0 5px 0 #641426, 0 12px 18px #10244770;
+  background: #cf233e;
+  box-shadow: 0 5px 0 #7b1429, 0 12px 18px #10244770;
 }
 body.game-active .game-screen .back-card::after { border-color: #ffffffa6; }
 body.game-active .game-screen .back-mark {
@@ -12741,32 +12741,6 @@ body.game-active .game-screen .back-mark {
 }
 body.game-active .game-screen .opponent-back {
   border-color: #fff;
-  background: #9f2037;
-  box-shadow: 0 2px 0 #641426;
-}
-
-.leaderboard-card .leaderboard-table tbody td {
-  color: var(--ui-ink);
-  font-family: var(--ui-body-font);
-}
-.leaderboard-card .leaderboard-table tbody td:nth-child(2) {
-  font-family: var(--ui-display-font);
-  font-size: 15px;
-  font-weight: 400;
-}
-.leaderboard-card .leaderboard-table thead th {
-  border-bottom: 1px solid #d6deea;
-  color: #28466f;
-  background: #eaf1fb;
-  font-family: var(--ui-body-font);
-}
-.leaderboard-card .leaderboard-table tbody td:first-child {
-  color: var(--ui-blue-dark);
-}
-.leaderboard-card .leaderboard-table tbody tr.is-current-player td {
-  color: var(--ui-ink);
-  background: #eef4ff;
-}
-.leaderboard-card .leaderboard-table tbody tr.is-current-player td:first-child {
-  color: var(--ui-blue-dark);
+  background: #cf233e;
+  box-shadow: 0 2px 0 #7b1429;
 }
