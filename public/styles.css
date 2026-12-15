@@ -10123,6 +10123,13 @@ body {
   .home-action-icon { width: 44px; height: 44px; }
   .home-action-copy strong { font-size: 25px; }
   .home-action-arrow { display: none; }
+  #setup-screen #browse-games-button .home-action-arrow {
+    display: grid;
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+    font-size: 14px;
+  }
   .home-shortcuts { grid-template-columns: repeat(3, 1fr); }
   .home-shortcuts button { height: 112px; padding: 10px; }
   .home-install { margin-bottom: 8px; }
