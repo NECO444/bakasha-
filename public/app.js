@@ -1020,6 +1020,17 @@ function drawCard() {
     game.combo = null;
     game.jumpSupport = false;
     game.freeSuitPlay = false;
+    if (game.pending > 0) {
+      const amount = game.pending;
+      const jokerPenalty = game.pendingType === "draw-four";
+      takeCards(player, amount);
+      game.pending = 0;
+      game.pendingType = null;
+      game.mustDrawSeat = null;
+      game.freeSuitPlay = jokerPenalty;
+      advanceTurn();
+      return;
+    }
     takeCards(player, 1);
     game.mustDrawSeat = null;
     advanceTurn();

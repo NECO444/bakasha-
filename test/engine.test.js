@@ -97,6 +97,29 @@ test("a last Ace names a suit, then its owner draws one and loses that turn", ()
   assert.equal(g.demandedSuit, "clubs");
 });
 
+test("a last Ace owner's 2-card penalty resolves both required draws", () => {
+  const ace = c("hearts", "A");
+  const two = c("clubs", "2");
+  const g = table({
+    names: ["Nicole", "You"],
+    hands: [[ace], [two, c("spades", "9")]],
+  });
+
+  play(g, 0, ace, { chosenSuit: "clubs" });
+  play(g, 1, two);
+  assert.equal(g.current, 0);
+  assert.equal(g.mustDrawSeat, 0);
+  assert.equal(g.pending, 2);
+
+  const result = applyAction(g, 0, { type: "draw" }, 2100);
+  assert.match(result.message, /drew 2/);
+  assert.equal(g.hands[0].length, 2);
+  assert.equal(g.hands[1].length, 1);
+  assert.equal(g.pending, 0);
+  assert.equal(g.mustDrawSeat, null);
+  assert.equal(g.current, 1);
+});
+
 test("Joker clears an Ace demand and starts the pick-four penalty", () => {
   const g = table({ hands: [[c("hearts", "A"), c("clubs", "3")], [joker(), c("spades", "7")]] });
   play(g, 0, c("hearts", "A"), { chosenSuit: "clubs" });
