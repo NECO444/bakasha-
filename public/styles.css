@@ -13318,6 +13318,15 @@ body.game-active .game-screen .hand .playing-card:focus-visible:not(:disabled) {
     --fan-edge-space: 29px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  body.game-active .game-screen .hand .playing-card {
+    transition: transform 280ms cubic-bezier(.22, 1, .36, 1), box-shadow 240ms ease;
+  }
+  body.game-active .game-screen .hand .playing-card.card-deal {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+}
 
 .playing-card[data-suit="diamonds"] {
   --card-accent: var(--ui-red);

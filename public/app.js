@@ -464,12 +464,24 @@ function animatePlayedCard(index) {
     return;
   }
   const animation = flight.animate([
-    { transform: "translate(0, 0) rotate(0deg) scale(1)" },
-    { transform: `translate(${moveX / 2}px, ${moveY / 2 - arcLift}px) rotate(110deg) scale(.94)` },
-    { transform: `translate(${moveX}px, ${moveY}px) rotate(220deg) scale(.86)` },
-  ], { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
+    { transform: "translate(0, 0) rotate(0deg) scale(1)", offset: 0 },
+    { transform: `translate(${moveX * 0.55}px, ${moveY * 0.55 - arcLift}px) rotate(90deg) scale(.96)`, offset: 0.55 },
+    { transform: `translate(${moveX}px, ${moveY}px) rotate(180deg) scale(.88)`, offset: 1 },
+  ], { duration: 380, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
   animation.onfinish = () => flight.remove();
   animation.oncancel = () => flight.remove();
+}
+
+function animateHandCardMovement(cardElement, previousRect) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof cardElement.animate !== "function") return;
+  const nextRect = cardElement.getBoundingClientRect();
+  const offsetX = previousRect.left - nextRect.left;
+  const offsetY = previousRect.top - nextRect.top;
+  if (Math.abs(offsetX) < 1 && Math.abs(offsetY) < 1) return;
+  cardElement.animate([
+    { translate: `${offsetX}px ${offsetY}px` },
+    { translate: "0px 0px" },
+  ], { duration: 360, easing: "cubic-bezier(.22, 1, .36, 1)" });
 }
 
 function animateDrawnCard(cardElement) {
@@ -503,9 +515,10 @@ function animateDrawnCard(cardElement) {
     return;
   }
   const animation = flight.animate([
-    { transform: "translate(0, 0) scale(.8)", opacity: .8 },
-    { transform: `translate(${moveX}px, ${moveY}px) scale(1)`, opacity: 1 },
-  ], { duration: 300, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
+    { transform: "translate(0, 0) rotate(-5deg) scale(.82)", opacity: .65, offset: 0 },
+    { transform: `translate(${moveX * 0.55}px, ${moveY * 0.55 - 18}px) rotate(3deg) scale(.94)`, opacity: .92, offset: 0.55 },
+    { transform: `translate(${moveX}px, ${moveY}px) rotate(0deg) scale(1)`, opacity: 1, offset: 1 },
+  ], { duration: 380, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
   animation.onfinish = () => {
     flight.remove();
     cardElement.classList.remove("card-draw-arrival");
@@ -692,10 +705,10 @@ function renderHand() {
   const previousScrollLeft = elements.hand.scrollLeft;
   const wasScrolledToEnd = previousScrollLeft + elements.hand.clientWidth
     >= elements.hand.scrollWidth - 2;
-  const previousCards = new Set(
-    [...elements.hand.querySelectorAll("[data-card-id]")].map((card) => card.dataset.cardId),
+  const previousCardRects = new Map(
+    [...elements.hand.querySelectorAll("[data-card-id]")]
+      .map((card) => [card.dataset.cardId, card.getBoundingClientRect()]),
   );
-  elements.hand.replaceChildren();
   const seat = onlineMode ? onlineSeat : trainingMode ? 0 : game.current;
   const sameSeat = renderedHandSeat === seat;
   renderedHandSeat = seat;
@@ -703,6 +716,7 @@ function renderHand() {
     .map((card, index) => ({ card, index }))
     .filter(({ card }) => !onlineMode || !online.optimisticCard || card.id !== online.optimisticCard.id);
   const handCenter = (hand.length - 1) / 2;
+  const cardElements = [];
   const maxFanAngle = hand.length > 1 ? Math.min(18, (hand.length - 1) * 3) : 0;
   hand.forEach(({ card, index }, position) => {
     const cardElement = createCardElement(card, { interactive: true, index });
@@ -713,21 +727,25 @@ function renderHand() {
     const centerLift = hand.length > 2 ? 10 * (1 - centeredPosition ** 2) : 0;
     cardElement.style.setProperty("--tilt", `${spread}deg`);
     cardElement.style.setProperty("--lift", `${-centerLift}px`);
-    if (!previousCards.has(card.id)) {
+    if (!previousCardRects.has(card.id)) {
       if (sameSeat) {
         cardElement.classList.add("card-draw-arrival");
-        elements.hand.append(cardElement);
-        animateDrawnCard(cardElement);
-        return;
+      } else {
+        cardElement.classList.add("card-deal");
+        cardElement.style.animationDelay = `${Math.min(position, 8) * 24}ms`;
       }
-      cardElement.classList.add("card-deal");
-      cardElement.style.animationDelay = `${Math.min(position, 8) * 24}ms`;
     }
-    elements.hand.append(cardElement);
+    cardElements.push(cardElement);
   });
+  elements.hand.replaceChildren(...cardElements);
   elements.hand.scrollLeft = wasScrolledToEnd
     ? elements.hand.scrollWidth
     : previousScrollLeft;
+  for (const cardElement of cardElements) {
+    const previousRect = previousCardRects.get(cardElement.dataset.cardId);
+    if (previousRect) animateHandCardMovement(cardElement, previousRect);
+    else if (sameSeat) animateDrawnCard(cardElement);
+  }
   const handOverflows = elements.hand.scrollWidth > elements.hand.clientWidth + 2;
   elements.handHelp.textContent = handOverflows ? "Swipe or scroll sideways to see all your cards." : "";
   elements.handHelp.classList.toggle("hidden", !handOverflows);
