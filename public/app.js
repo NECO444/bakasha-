@@ -1331,7 +1331,7 @@ document.querySelector("#me-button")?.addEventListener("click", () => {
   document.querySelector("#account-button")?.click();
 });
 document.querySelector("#wallet-button")?.addEventListener("click", () => {
-  showToast("Wallet is ready for your next 1,200 credits.");
+  showToast("Wallet");
 });
 document.querySelector("#practice-shortcut")?.addEventListener("click", () => {
   document.querySelector("#training-game-button")?.click();
