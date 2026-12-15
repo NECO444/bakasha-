@@ -689,7 +689,7 @@ function renderHand() {
     .map((card, index) => ({ card, index }))
     .filter(({ card }) => !onlineMode || !online.optimisticCard || card.id !== online.optimisticCard.id);
   const handCenter = (hand.length - 1) / 2;
-  const fanStep = hand.length > 1 ? Math.min(4, 24 / (hand.length - 1)) : 0;
+  const fanStep = hand.length > 1 ? Math.min(6, 36 / (hand.length - 1)) : 0;
   hand.forEach(({ card, index }, position) => {
     const cardElement = createCardElement(card, { interactive: true, index });
     cardElement.style.zIndex = String(position + 1);
