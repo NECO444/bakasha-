@@ -13052,10 +13052,10 @@ body:not(.game-active) {
 }
 
 body.game-active .game-screen .hand .playing-card {
-  margin-left: clamp(-28px, -2vw, -14px);
+  margin-left: clamp(-47px, -3.75vw, -36px);
 }
 body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
 @media (max-width: 760px) {
-  body.game-active .game-screen .hand .playing-card { margin-left: -27px; }
+  body.game-active .game-screen .hand .playing-card { margin-left: -38px; }
   body.game-active .game-screen .hand .playing-card:first-child { margin-left: 0; }
 }
