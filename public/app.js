@@ -728,13 +728,6 @@ function renderHand() {
     }
     elements.hand.append(cardElement);
   });
-  if (onlineMode && online.movePending && online.pendingAction === "draw") {
-    const pendingCard = document.createElement("div");
-    pendingCard.className = "playing-card pending-draw-card";
-    pendingCard.setAttribute("aria-hidden", "true");
-    pendingCard.textContent = "DRAWING";
-    elements.hand.append(pendingCard);
-  }
   elements.hand.scrollLeft = wasScrolledToEnd
     ? elements.hand.scrollWidth
     : previousScrollLeft;
@@ -2688,7 +2681,7 @@ for (const modalId of ["account-modal", "friends-modal", "stats-modal"]) {
   });
 }
 
-// Waiting for the opponent needs fresher data than your own turn, so poll less when it is yours.
+// Refresh active games frequently so turn changes appear promptly for both players.
 function pollDelay() {
   if (online.reconnectAttempts > 0) {
     return Math.min(30_000, 1000 * (2 ** Math.min(online.reconnectAttempts - 1, 5)));
@@ -2696,7 +2689,7 @@ function pollDelay() {
   const data = online.publicData;
   if (!data || !data.game) return 3000; // lobby: waiting for a friend or for the host to start
   if (data.game.finished) return 1500;
-  return data.game.current === online.seat ? 5000 : 2000;
+  return 1000;
 }
 
 function schedulePoll() {
