@@ -13618,7 +13618,8 @@ body:not(.game-active) {
   #setup-screen .home-shortcuts button small { font-size: 11px; }
 }
 
-body:not(.game-active):has(#setup-screen:not(.hidden)) {
+body:not(.game-active):has(#setup-screen:not(.hidden)),
+body:not(.game-active):has(.account-backdrop:not(.hidden)) {
   background:
     radial-gradient(ellipse at 50% 10%, rgba(110, 164, 255, .4), transparent 42rem),
     linear-gradient(145deg, #2d66c4, #2453a4);
@@ -13730,7 +13731,8 @@ body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild
   font-weight: 400;
 }
 
-body:not(.game-active):has(#setup-screen:not(.hidden)) {
+body:not(.game-active):has(#setup-screen:not(.hidden)),
+body:not(.game-active):has(.account-backdrop:not(.hidden)) {
   background-color: #14264f;
   background-image:
     radial-gradient(ellipse at 8% 14%, rgba(233, 77, 88, .34), transparent 30rem),
@@ -14151,3 +14153,709 @@ body:not(.game-active):has(#setup-screen:not(.hidden)) {
   background: linear-gradient(145deg, #142c58, #0b1933);
 }
 #setup-screen:not(.hidden) { background: transparent; }
+
+/* Retro arcade styling for the interface; the table and playing cards stay intact. */
+:root {
+  --arcade-bg: #050507;
+  --arcade-panel: #0c0b11;
+  --arcade-panel-raised: #12111a;
+  --arcade-line: #35273e;
+  --arcade-ink: #f5eff7;
+  --arcade-muted: #a99baa;
+  --arcade-pink: #fa5cab;
+  --arcade-cyan: #3bdcf2;
+  --arcade-violet: #9c67ff;
+  --arcade-green: #4de0ae;
+  --arcade-display-font: "Press Start 2P", "Lilita One", sans-serif;
+  --arcade-body-font: "Space Mono", "Nunito", monospace;
+}
+
+body {
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, #21112b 0, transparent 38rem),
+    var(--arcade-bg);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+
+body:not(.game-active):has(#setup-screen:not(.hidden)),
+body:not(.game-active):has(.account-backdrop:not(.hidden)) {
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, #21112b 0, transparent 38rem),
+    var(--arcade-bg);
+}
+
+#setup-screen,
+.online-screen,
+.topbar,
+.modal-backdrop,
+.leaderboard-page:not(.hidden),
+.game-invite-alert,
+.game-chat { font-family: var(--arcade-body-font); }
+
+#setup-screen,
+.online-screen,
+.topbar,
+.modal-backdrop,
+.leaderboard-page:not(.hidden) { color-scheme: dark; }
+
+.app-shell { width: min(1160px, calc(100% - 40px)); }
+
+.topbar {
+  border-bottom: 1px solid #34263d;
+  background: rgba(5,5,7,.9);
+}
+
+.brand,
+.brand-accent {
+  color: var(--arcade-ink);
+  font-family: var(--arcade-display-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: 0 0 14px #fa5cab44;
+}
+
+.brand-accent { color: var(--arcade-pink); }
+.brand-mark { filter: drop-shadow(0 0 7px #3bdcf255); }
+
+.primary-nav .nav-link {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--arcade-muted);
+  font: 700 10px var(--arcade-body-font);
+  text-transform: uppercase;
+}
+
+.primary-nav .nav-link:hover {
+  border-color: #3bdcf255;
+  color: var(--arcade-cyan);
+  background: #3bdcf20c;
+}
+
+.primary-nav .nav-link.active {
+  border-color: #fa5cab88;
+  color: #fff;
+  background: #fa5cab18;
+  box-shadow: inset 0 -2px var(--arcade-pink), 0 0 14px #fa5cab1c;
+}
+
+.mode-badge,
+.topbar-right .text-button,
+.game-screen .game-heading,
+.game-screen .game-heading .back-button,
+.game-screen .round-label,
+.game-screen .round-divider,
+.game-screen .game-footer { color: var(--arcade-muted); }
+
+.mode-dot,
+.round-dot {
+  background: var(--arcade-green);
+  box-shadow: 0 0 9px #4de0aeaa;
+}
+
+.tutorial-replay,
+.sound-toggle {
+  border-color: var(--arcade-line);
+  border-radius: 4px;
+  color: var(--arcade-cyan) !important;
+  background: var(--arcade-panel);
+  box-shadow: 0 2px 0 #000;
+}
+
+.tutorial-replay:hover,
+.sound-toggle:hover {
+  border-color: var(--arcade-cyan);
+  color: #fff !important;
+  background: #3bdcf211;
+}
+
+.setup-screen:not(.hidden),
+.online-screen:not(.hidden) {
+  background: radial-gradient(ellipse at 50% 36%, #9c67ff13, transparent 25rem);
+}
+
+.setup-screen > .setup-card,
+.online-screen .setup-card {
+  border: 1px solid #49344f;
+  border-radius: 8px;
+  color: var(--arcade-ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, #ffffff04 5px 6px),
+    radial-gradient(ellipse at 50% 0, #9c67ff12, transparent 66%),
+    linear-gradient(145deg, #100e15, #09090d 76%);
+  box-shadow: 0 0 0 1px #9c67ff12, 0 16px 46px #000b, 0 0 32px #9c67ff0d;
+}
+
+.setup-screen > .setup-card::before,
+.setup-screen > .setup-card::after,
+.setup-screen .setup-card-head::after,
+.online-screen .setup-card::before,
+.online-screen .setup-card::after,
+.online-screen .setup-card-head::after { display: none; }
+
+.setup-card h2,
+.setup-card-head h2,
+.home-resume-card h2,
+.modal-card h2,
+.home-more-heading h3,
+.public-rooms-heading h3,
+.active-games h3,
+.friend-section h3,
+.history-heading {
+  color: var(--arcade-ink);
+  font-family: var(--arcade-display-font);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: 0 0 16px #fa5cab30;
+}
+
+.setup-card-head h2 {
+  font-size: clamp(16px, 2.4vw, 22px);
+  line-height: 1.8;
+}
+
+.home-hero-eyebrow,
+.home-side-eyebrow,
+.eyebrow,
+.field-label {
+  color: var(--arcade-cyan);
+  font-family: var(--arcade-body-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.setup-card-head p,
+.home-resume-card p,
+.home-more-heading h3,
+.home-action-copy small,
+.online-now-card small,
+.game-mode-option span,
+.group-mode-note,
+.setup-footnote,
+.account-status,
+.online-player-limit,
+.online-status,
+.room-wait p,
+.invite-result p,
+.active-game-limit,
+.presence-status,
+.score-note { color: var(--arcade-muted); }
+
+.home-action-grid > .home-action-card,
+.home-action-grid > .home-action-create,
+.home-action-grid > .home-action-find {
+  border: 1px solid #403048;
+  border-bottom: 2px solid #49334f;
+  border-radius: 5px;
+  color: var(--arcade-ink);
+  background: linear-gradient(145deg, #17131d, #0e0d12);
+  box-shadow: 0 5px 16px #0006;
+}
+
+.home-action-grid > .home-action-card:hover,
+.home-action-grid > .home-action-card:focus-visible {
+  border-color: var(--arcade-cyan);
+  color: #fff;
+  background: #15151c;
+  box-shadow: 0 0 16px #3bdcf222;
+}
+
+.home-action-grid > .home-action-create,
+.home-action-grid > .home-action-create:hover {
+  border: 1px solid #ff8bc4;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #ffffff16 4px 5px),
+    linear-gradient(105deg, #da458f, #a846b9 52%, #327cda);
+  box-shadow: 0 0 18px #fa5cab35, inset 0 1px #ffffff42;
+}
+
+.home-action-grid > .home-action-create .home-action-icon {
+  border: 1px solid #ffffff80;
+  color: #fff;
+  background: #ffffff20;
+}
+
+.home-action-copy strong {
+  color: inherit;
+  font-family: var(--arcade-display-font);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.home-action-copy small,
+.home-action-arrow { color: #c4b5ca; }
+.home-action-create .home-action-copy small,
+.home-action-create .home-action-arrow { color: #fff; }
+
+.home-more-heading { border-top-color: #49344f; }
+.home-more-heading h3 { font: 700 10px var(--arcade-body-font); letter-spacing: .1em; }
+
+.game-mode-picker .game-mode-option,
+.game-mode-picker .training-mode-option,
+.game-mode-option {
+  border: 1px solid #3c3045;
+  border-bottom: 2px solid #49334f;
+  border-radius: 5px;
+  color: var(--arcade-ink);
+  background: #100e14;
+  box-shadow: none;
+}
+
+.game-mode-picker .game-mode-option strong,
+.game-mode-option strong { color: var(--arcade-ink); }
+
+.game-mode-picker .game-mode-option span { color: var(--arcade-muted); }
+
+.game-mode-picker .game-mode-option:hover,
+.game-mode-picker .game-mode-option.active,
+.game-mode-picker .training-mode-option:hover,
+.game-mode-picker .training-mode-option.active {
+  border-color: var(--arcade-pink);
+  color: #fff;
+  background: #fa5cab12;
+  box-shadow: inset 0 0 0 1px #fa5cab30, 0 0 14px #fa5cab18;
+}
+
+.group-game-options:not(.hidden),
+.public-rooms,
+.active-games { border-color: #34263d; }
+
+.primary-button,
+.account-card .account-submit,
+.chat-send,
+.play-now-button,
+.invite-copy-button {
+  border: 1px solid #ff91c9;
+  border-radius: 5px;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #ffffff12 4px 5px),
+    linear-gradient(105deg, #da458f, #a846b9 52%, #327cda);
+  box-shadow: 0 3px 0 #54274f, 0 0 17px #fa5cab2c;
+  font-family: var(--arcade-display-font);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.primary-button:hover:not(:disabled),
+.account-card .account-submit:hover:not(:disabled),
+.invite-copy-button:hover,
+.play-now-button:hover {
+  border-color: #b6f5ff;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #ffffff18 4px 5px),
+    linear-gradient(105deg, #e74f9b, #b456c4 52%, #398be8);
+  box-shadow: 0 3px 0 #54274f, 0 0 22px #3bdcf244;
+}
+
+.primary-button:active:not(:disabled),
+.account-card .account-submit:active:not(:disabled),
+.invite-copy-button:active,
+.play-now-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #54274f;
+}
+
+.secondary-button,
+.public-rooms-refresh,
+.friend-action,
+.count-button,
+.duel-tab,
+.account-tab,
+.stats-filter,
+.leaderboard-tab,
+.suit-option,
+.icon-button {
+  border: 1px solid #493650;
+  border-radius: 5px;
+  color: #d7c8df;
+  background: #121018;
+  box-shadow: 0 2px 0 #050507;
+  font-family: var(--arcade-body-font);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.secondary-button:hover:not(:disabled),
+.public-rooms-refresh:hover,
+.friend-action:hover,
+.count-button:hover,
+.duel-tab:hover,
+.account-tab:hover,
+.stats-filter:hover,
+.leaderboard-tab:hover,
+.suit-option:hover,
+.icon-button:hover {
+  border-color: var(--arcade-cyan);
+  color: #fff;
+  background: #3bdcf211;
+}
+
+.count-button.active,
+.duel-tab.active,
+.account-tab.active,
+.stats-filter.active,
+.leaderboard-tab.active {
+  border-color: var(--arcade-cyan);
+  color: #eaffff;
+  background: #3bdcf21c;
+  box-shadow: inset 0 -2px var(--arcade-cyan), 0 0 12px #3bdcf222;
+}
+
+.online-input,
+.chat-input,
+.player-field,
+.account-card .online-input {
+  border: 1px solid #493650;
+  border-radius: 4px;
+  color: var(--arcade-ink);
+  background: #08080c;
+  font-family: var(--arcade-body-font);
+}
+
+.online-input::placeholder,
+.chat-input::placeholder,
+.player-field input::placeholder { color: #827486; }
+
+.online-input:focus,
+.chat-input:focus,
+.player-field:focus-within,
+.account-card .online-input:focus {
+  border-color: var(--arcade-cyan);
+  outline: 2px solid #3bdcf233;
+  box-shadow: 0 0 14px #3bdcf21c;
+}
+
+.account-panel,
+.invite-result,
+.room-wait,
+.online-status,
+.public-room-item,
+.active-game-item,
+.friend-row,
+.room-player,
+.home-resume-card,
+.online-now-card {
+  border-color: #3c3045;
+  color: var(--arcade-ink);
+  background: linear-gradient(145deg, #15121a, #0c0b10);
+  box-shadow: 0 3px 0 #050507;
+}
+
+.home-resume-card h2,
+.invite-ready-heading strong,
+.public-room-details strong,
+.room-visibility strong,
+.duel-playing-as strong,
+.account-session strong { color: #fff; }
+
+body .account-prompt {
+  color: var(--arcade-ink);
+  font: 400 12px/2 var(--arcade-display-font);
+}
+
+.online-now-dot,
+.online-now-card strong { color: var(--arcade-green); }
+.online-now-dot { background: var(--arcade-green); box-shadow: 0 0 10px #4de0ae88; }
+
+.room-player-presence.is-online { color: var(--arcade-green); }
+.room-player-presence.is-online::before { background: var(--arcade-green); box-shadow: 0 0 8px #4de0ae88; }
+
+.account-tabs,
+.duel-tabs,
+.leaderboard-tabs {
+  border-color: #3c3045;
+  background: #08080c;
+}
+
+.account-tab + .account-tab { border-left-color: #3c3045; }
+body .account-tabs .account-tab {
+  border: 1px solid #493650;
+  color: var(--arcade-muted);
+  background: #121018;
+}
+body .account-tabs .account-tab.active {
+  border-color: var(--arcade-cyan);
+  color: #eaffff;
+  background: #3bdcf21c;
+  box-shadow: inset 0 -2px var(--arcade-cyan), 0 0 12px #3bdcf222;
+}
+
+.modal-backdrop,
+.invite-landing,
+.leaderboard-page:not(.hidden),
+.online-screen.is-duel-sheet {
+  background: rgba(3,3,6,.86);
+  backdrop-filter: blur(7px);
+}
+
+.modal-card,
+.account-card,
+.friends-card,
+.leaderboard-card,
+.rules-card,
+.rematch-card,
+.stats-card,
+.tutorial-card,
+.invite-landing-card {
+  border: 1px solid #49344f;
+  border-radius: 8px;
+  color: var(--arcade-ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, #ffffff04 5px 6px),
+    linear-gradient(145deg, #14111a, #09090d 78%);
+  box-shadow: 0 0 0 1px #9c67ff12, 0 18px 56px #000d;
+}
+
+.modal-card p,
+.rules-list li,
+.rules-card .rules-note,
+.leaderboard-card > p,
+.history-heading,
+.account-prompt,
+.account-session p,
+.modal-close { color: var(--arcade-muted); }
+
+.modal-close:hover { color: var(--arcade-pink); }
+
+.rules-list,
+.leaderboard-table-wrap,
+.leaderboard-table th,
+.leaderboard-table td,
+.leaderboard-tabs,
+.friend-section,
+.stats-summary { border-color: #382b42; }
+
+.rules-list strong,
+.leaderboard-table td,
+.game-chat-heading h2,
+.chat-message-meta strong,
+.chat-message > p { color: var(--arcade-ink); }
+
+.leaderboard-table th,
+.stats-summary > div,
+.match-history li {
+  color: var(--arcade-muted);
+  background: #111017;
+}
+
+.stats-summary > div,
+.match-history li,
+.chat-messages,
+.chat-message,
+.chat-input { border-color: #382b42; }
+
+.stats-summary strong,
+.match-result,
+.leaderboard-table td:first-child { color: var(--arcade-cyan); }
+
+.stats-filter { background: #111017; }
+.stats-filter.active { color: #fff; }
+.tutorial-progress { background: #21182a; }
+.tutorial-progress span { background: linear-gradient(90deg, var(--arcade-pink), var(--arcade-cyan)); }
+
+.game-screen .game-heading,
+.game-screen .game-heading .back-button,
+.game-screen .round-label,
+.game-screen .round-divider,
+.game-screen .game-footer { font-family: var(--arcade-body-font); }
+
+.game-screen .game-heading .back-button,
+.game-screen .game-heading .icon-button,
+.game-screen .game-heading .secondary-button { color: var(--arcade-cyan); }
+
+.game-chat {
+  border-color: #493650;
+  color: var(--arcade-ink);
+  background: #0d0b12;
+  box-shadow: 0 10px 32px #000b, 0 0 16px #9c67ff1a;
+}
+
+.game-chat-heading { border-bottom-color: #382b42; }
+.game-chat-heading h2 { font-family: var(--arcade-display-font); font-size: 10px; }
+.game-chat-heading h2::before { border-color: #3bdcf244; color: var(--arcade-cyan); background: #3bdcf211; }
+.game-chat-heading p,
+.chat-empty,
+.chat-status,
+.chat-message-meta time { color: var(--arcade-muted); }
+.chat-messages { background: #08080c; }
+.chat-message { color: var(--arcade-ink); background: #15121a; }
+.chat-message.is-own-message { border-color: #9c67ff66; background: #20172b; }
+.chat-live-label,
+.chat-message-meta strong { color: var(--arcade-cyan); }
+.chat-live-label span { background: var(--arcade-green); box-shadow: 0 0 8px #4de0ae88; }
+.chat-form { border-top-color: #382b42; }
+.chat-input { color: var(--arcade-ink); background: #08080c; }
+.chat-send { color: #fff; }
+.game-reactions { border-bottom-color: #382b42; background: #0d0b12; }
+.game-reactions button { border-color: #493650; color: var(--arcade-ink); background: #15121a; }
+.game-reactions button:hover:not(:disabled) { background: #fa5cab22; }
+
+.game-invite-alert {
+  border-color: #fa5cab88;
+  color: var(--arcade-ink);
+  background: #100d14;
+  box-shadow: 0 0 22px #fa5cab33;
+}
+.game-invite-alert-heading strong { color: #fff; font-family: var(--arcade-display-font); font-size: 10px; }
+.game-invite-alert-heading div span,
+.game-invite-alert p { color: var(--arcade-muted); }
+
+.toast {
+  border-color: #fa5cab88;
+  color: #fff;
+  background: #17101c;
+  box-shadow: 0 0 18px #fa5cab33;
+  font-family: var(--arcade-body-font);
+}
+
+button:not(.playing-card):not(.draw-pile):focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--arcade-cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .topbar,
+  .primary-nav { background: #09080df2; }
+
+  .topbar { border-bottom-color: #34263d; }
+  .primary-nav { border-top-color: #493650; }
+  .primary-nav .nav-link { font-size: 9px; }
+  .setup-card-head h2 { font-size: 15px; }
+  .home-action-copy strong { font-size: 9px; }
+  .online-screen.is-duel-sheet .online-card { border-radius: 8px 8px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-action-card,
+  .primary-button,
+  .secondary-button,
+  .count-button,
+  .duel-tab,
+  .account-tab,
+  .stats-filter,
+  .leaderboard-tab { transition: none; }
+}
+
+body .primary-button,
+body .account-card .primary-button,
+body .friends-card .primary-button,
+body .leaderboard-card .primary-button,
+body .stats-card .primary-button,
+body .tutorial-card .primary-button,
+body .rematch-card .primary-button,
+body .invite-landing-card .primary-button,
+body .account-card .account-submit {
+  border: 1px solid #ff91c9;
+  border-radius: 5px;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #ffffff12 4px 5px),
+    linear-gradient(105deg, #da458f, #a846b9 52%, #327cda);
+  box-shadow: 0 3px 0 #54274f, 0 0 17px #fa5cab2c;
+  font: 400 9px var(--arcade-display-font);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+body .primary-button:hover:not(:disabled),
+body .account-card .primary-button:hover:not(:disabled),
+body .friends-card .primary-button:hover:not(:disabled),
+body .leaderboard-card .primary-button:hover:not(:disabled),
+body .stats-card .primary-button:hover:not(:disabled),
+body .tutorial-card .primary-button:hover:not(:disabled),
+body .rematch-card .primary-button:hover:not(:disabled),
+body .invite-landing-card .primary-button:hover:not(:disabled),
+body .account-card .account-submit:hover:not(:disabled) {
+  border-color: #b6f5ff;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #ffffff18 4px 5px),
+    linear-gradient(105deg, #e74f9b, #b456c4 52%, #398be8);
+  box-shadow: 0 3px 0 #54274f, 0 0 22px #3bdcf244;
+}
+
+body .account-tabs .account-tab.active {
+  border: 1px solid var(--arcade-cyan);
+  border-radius: 5px;
+  color: #eaffff;
+  background: #3bdcf21c;
+  box-shadow: inset 0 -2px var(--arcade-cyan), 0 0 12px #3bdcf222;
+}
+body .account-tabs .account-tab:not(.active) {
+  border: 1px solid #493650;
+  border-radius: 5px;
+  color: var(--arcade-muted);
+  background: #121018;
+  box-shadow: none;
+}
+
+body .account-card .online-input,
+body .friends-card .online-input,
+#setup-screen .online-input,
+#setup-screen .player-field {
+  border: 1px solid #493650;
+  border-radius: 4px;
+  color: var(--arcade-ink);
+  background: #08080c;
+}
+
+body .account-card .online-input::placeholder,
+body .friends-card .online-input::placeholder,
+#setup-screen .online-input::placeholder { color: #827486; }
+
+.loading-screen {
+  gap: 16px;
+  color: var(--arcade-ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #ffffff08 3px 4px),
+    radial-gradient(ellipse at 50% 40%, #28102e, transparent 42%),
+    #050507;
+  font-family: var(--arcade-body-font);
+}
+
+.loading-mark {
+  border: 1px solid var(--arcade-pink);
+  border-radius: 6px;
+  background: #100d16;
+  box-shadow: inset 0 0 20px #9c67ff20, 0 0 16px #fa5cab44, 0 4px 0 #54274f;
+}
+
+.loading-suits {
+  color: var(--arcade-cyan);
+  font: 400 20px/1 var(--arcade-display-font);
+}
+
+.loading-suits span:nth-child(2) { color: var(--arcade-pink); }
+.loading-suits span:nth-child(3) { color: var(--arcade-violet); }
+.loading-suits span:nth-child(4) { color: var(--arcade-green); }
+
+.loading-wordmark {
+  color: var(--arcade-ink);
+  font: 400 20px/1.6 var(--arcade-display-font);
+  letter-spacing: 0;
+  text-shadow: 0 0 14px #9c67ff40;
+}
+
+.loading-wordmark span {
+  color: var(--arcade-pink);
+  text-shadow: 0 0 12px #fa5cab66;
+}
+
+.loading-caption {
+  color: var(--arcade-cyan);
+  font: 700 9px/1.8 var(--arcade-body-font);
+  letter-spacing: .16em;
+}
