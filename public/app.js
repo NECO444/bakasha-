@@ -271,19 +271,11 @@ function finishLocalGame(winnerSeat) {
   document.querySelector("#rematch-status").textContent = "Last player standing wins the playoff.";
 }
 
-function updateResultScore() {
-  const progress = accountUser && accountUser.progress;
-  document.querySelector("#result-score").textContent = progress
-    ? `Wins: ${progress.wins}`
-    : "Sign in to save your online progress.";
-}
-
 function presentGameResult(winner) {
   const won = Boolean(accountUser && winner === accountUser.username);
   elements.rematchWinner.textContent = won ? "You" : winner;
   document.querySelector("#result-word").textContent = won ? "won!" : "wins!";
   document.querySelector("#rematch-modal .eyebrow").textContent = won ? "YOU DID IT!" : "GOOD GAME";
-  updateResultScore();
   updateTurnNotificationControl();
   playSound(won ? "win" : "lose");
   if (won) {
@@ -604,10 +596,6 @@ function renderGame() {
     return cardElement;
   });
   elements.discard.replaceChildren(...discardElements);
-  const winningCard = document.querySelector("#winning-card");
-  winningCard.replaceChildren();
-  winningCard.classList.toggle("hidden", !game.finished);
-  if (game.finished) winningCard.append(createCardElement(topCard(), { interactive: false }));
   const jokerSuitPending = game.pendingType === "draw-four";
   if (game.freeSuitPlay || jokerSuitPending || game.activeSuit === "wild") {
     elements.activeSuit.classList.add("hidden");

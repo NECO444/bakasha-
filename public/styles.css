@@ -278,9 +278,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-accent); o
 .rematch-card h2 { margin-top: 12px; }
 .rematch-card p { margin-bottom: 20px; }
 .rematch-button { margin-bottom: 9px; }
-.winning-card-preview { display: flex; justify-content: center; margin: 14px 0; }
-.winning-card-preview .playing-card { margin: 0; transform: none; cursor: default; }
-.winning-card-preview .playing-card:hover { transform: none; }
 .rematch-button:disabled { opacity: .65; cursor: wait; }
 .secondary-button { display: flex; width: 100%; min-height: 42px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; color: #c5d1df; background: var(--surface-raised); cursor: pointer; font-size: 11px; }
 .secondary-button:hover { border-color: #88b1dc88; color: #c5dcf4; background: #88b1dc14; }
@@ -13670,25 +13667,12 @@ body:not(.game-active):has(#setup-screen:not(.hidden)) {
   color: var(--ui-blue-dark);
   transform: rotate(17deg) translateY(4px);
 }
-#setup-screen .home-fan-card-back {
+#setup-screen .home-fan-card-middle {
   z-index: 1;
   left: 22px;
-  border-color: #fff;
-  background:
-    linear-gradient(135deg, transparent 46%, #ffffffa6 47% 49%, transparent 50% 57%, #ffffffa6 58% 60%, transparent 61%),
-    linear-gradient(145deg, #3d66c4, #1c3d85);
-  box-shadow: 0 4px 0 #142950;
-}
-#setup-screen .home-fan-card-back > span {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #ffffffa6;
-  border-radius: 50%;
-  color: #fff;
-  background: #1c3d85;
-  font-size: 15px;
+  color: #16784c;
+  background: linear-gradient(145deg, #fff, #e9f8ef);
+  box-shadow: 0 4px 0 #c6e4d1;
 }
 body.game-active .game-screen .game-heading .back-button span {
   width: 34px;
@@ -13721,8 +13705,7 @@ body.game-active .game-screen .game-heading .back-button span {
   }
   #setup-screen .home-fan-card b { font-size: 17px; }
   #setup-screen .home-fan-card i { margin-top: 3px; font-size: 16px; }
-  #setup-screen .home-fan-card-back { left: 16px; }
-  #setup-screen .home-fan-card-back > span { width: 24px; height: 24px; font-size: 12px; }
+  #setup-screen .home-fan-card-middle { left: 16px; }
   body.game-active .game-screen .game-heading .back-button span {
     width: 20px;
     height: 20px;
@@ -13826,4 +13809,190 @@ body:not(.game-active):has(#setup-screen:not(.hidden)) {
 #setup-screen .home-shortcuts button:nth-child(3) span {
   color: #1c3d85;
   background: #fff;
+}
+
+body .online-screen.is-duel-sheet:not(.hidden) {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(233, 77, 88, .3), transparent 30rem),
+    radial-gradient(ellipse at 86% 82%, rgba(61, 102, 196, .36), transparent 32rem),
+    rgba(16, 26, 45, .84);
+  color: var(--ui-ink);
+  backdrop-filter: blur(7px);
+}
+.online-screen.is-duel-sheet .online-card {
+  border: 3px solid var(--ui-ink);
+  border-radius: 22px;
+  color: var(--ui-ink);
+  background: linear-gradient(145deg, var(--ui-paper), #f1f5ff);
+  box-shadow: 0 7px 0 var(--ui-blue-dark), 0 18px 36px rgba(8, 24, 55, .28);
+}
+.online-screen.is-duel-sheet .setup-card-head {
+  padding-right: 54px;
+  border: 2px solid #d5deed;
+  border-left: 5px solid var(--ui-red);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff, #edf3ff);
+  box-shadow: 0 4px 0 #dce4ef;
+}
+.online-screen.is-duel-sheet .setup-card-head h2 { color: var(--ui-ink); }
+.online-screen.is-duel-sheet .setup-card-head p { color: var(--ui-muted); }
+.online-screen.is-duel-sheet .mode-back-button {
+  color: var(--ui-blue-dark);
+  font-weight: 900;
+}
+.online-screen.is-duel-sheet .mode-back-button:hover { color: var(--ui-red-dark); }
+.online-screen.is-duel-sheet .setup-icon {
+  border: 2px solid var(--ui-blue-dark);
+  color: #fff;
+  background: var(--ui-blue);
+}
+.online-screen.is-duel-sheet .account-panel,
+.online-screen.is-duel-sheet .room-wait,
+.online-screen.is-duel-sheet .invite-result,
+.online-screen.is-duel-sheet .online-status,
+.online-screen.is-duel-sheet .public-room-item,
+.online-screen.is-duel-sheet .active-game-item {
+  border: 2px solid var(--ui-line);
+  border-radius: 14px;
+  color: var(--ui-ink);
+  background: var(--ui-canvas);
+}
+.online-screen.is-duel-sheet .duel-playing-as,
+.online-screen.is-duel-sheet .duel-playing-as strong,
+.online-screen.is-duel-sheet .room-visibility,
+.online-screen.is-duel-sheet .room-visibility strong {
+  color: var(--ui-ink);
+}
+.online-screen.is-duel-sheet .room-visibility {
+  border: 2px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--ui-paper);
+}
+.online-screen.is-duel-sheet .room-visibility small,
+.online-screen.is-duel-sheet .public-room-details span,
+.online-screen.is-duel-sheet .public-room-empty,
+.online-screen.is-duel-sheet .room-wait p,
+.online-screen.is-duel-sheet .invite-result p,
+.online-screen.is-duel-sheet .online-status {
+  color: var(--ui-muted);
+}
+.online-screen.is-duel-sheet .online-input {
+  border: 2px solid var(--ui-ink);
+  border-radius: 12px;
+  color: var(--ui-ink);
+  background: #fff;
+}
+.online-screen.is-duel-sheet .field-label { color: var(--ui-blue-dark); }
+.online-screen.is-duel-sheet .public-rooms,
+.online-screen.is-duel-sheet .active-games { border-color: var(--ui-line); }
+body .online-screen.is-duel-sheet #close-online {
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ui-red);
+  box-shadow: 0 3px 0 var(--ui-red-dark);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+body .online-screen.is-duel-sheet #close-online:hover {
+  color: #fff;
+  background: var(--ui-red-dark);
+  transform: scale(1.06);
+}
+body .online-screen.is-duel-sheet #close-online:focus-visible {
+  outline: 3px solid var(--ui-yellow);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .online-screen.is-duel-sheet .setup-card-head { padding-right: 54px; }
+  body .online-screen.is-duel-sheet #close-online {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+/* Card-table navigation */
+.topbar {
+  border-right: 2px solid #ffffff30;
+  background: linear-gradient(165deg, #234a9d, #14264f 78%);
+  box-shadow: 5px 0 0 #101d3c;
+}
+.primary-nav .nav-link {
+  min-height: 52px;
+  gap: 12px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  color: #e7edff;
+  transition: transform 150ms ease, color 150ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.primary-nav .nav-link .nav-icon {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  color: var(--ui-blue-dark);
+  background: #e6edff;
+  transition: transform 150ms ease, background 150ms ease;
+}
+.primary-nav .nav-link:nth-child(1) .nav-icon { color: var(--ui-red-dark); background: #fff0f1; }
+.primary-nav .nav-link:nth-child(2) .nav-icon { color: var(--ui-green-dark); background: #e4f6ed; }
+.primary-nav .nav-link:nth-child(3) .nav-icon { color: #987500; background: #fff5cf; }
+.primary-nav .nav-link:nth-child(4) .nav-icon { color: var(--ui-blue-dark); background: #e6edff; }
+.primary-nav .nav-link.active {
+  border-color: #fff;
+  color: var(--ui-ink);
+  background: linear-gradient(135deg, #ffe66d, var(--ui-yellow));
+  box-shadow: 0 4px 0 #a98917, 0 8px 18px #09173555;
+}
+.primary-nav .nav-link:hover:not(.active) {
+  border-color: #ffffff3d;
+  color: #fff;
+  background: #ffffff16;
+  transform: translateX(3px);
+}
+.primary-nav .nav-link:hover .nav-icon { transform: rotate(-5deg); }
+.primary-nav .nav-link.active .nav-icon {
+  border-color: #ffffff;
+  box-shadow: 0 2px 0 #dce2ea;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    border: 0;
+    border-top: 3px solid #ffffff;
+    background: linear-gradient(180deg, #1d3f86, #14264f);
+    box-shadow: 0 -5px 0 #101d3c, 0 -12px 24px #08163355;
+  }
+  .primary-nav {
+    gap: 5px;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  }
+  .primary-nav .nav-link {
+    min-height: 54px;
+    gap: 2px;
+    border-radius: 13px;
+    color: #e7edff;
+    font-size: 10px;
+  }
+  .primary-nav .nav-link .nav-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 9px;
+  }
+  .primary-nav .nav-link.active {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 0 #a98917, 0 7px 14px #09173566;
+  }
+  .primary-nav .nav-link:hover:not(.active) { transform: translateY(-2px); }
 }
