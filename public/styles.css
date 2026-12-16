@@ -13629,6 +13629,67 @@ body:not(.game-active):has(#setup-screen:not(.hidden)) {
 #setup-screen:not(.hidden) {
   background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, .08), transparent 34rem);
 }
+#setup-screen .home-card-fan {
+  position: relative;
+  width: 96px;
+  height: 82px;
+  display: block !important;
+  flex: 0 0 96px;
+  margin: 0;
+  filter: drop-shadow(0 8px 8px rgba(16, 36, 76, .2));
+}
+#setup-screen .home-fan-card {
+  position: absolute;
+  top: 8px;
+  width: 52px;
+  height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  color: var(--ui-blue-dark);
+  background: #fff;
+  box-shadow: 0 3px 0 #dce4ef;
+}
+#setup-screen .home-fan-card b {
+  font: 400 21px/.9 var(--ui-display-font);
+}
+#setup-screen .home-fan-card i {
+  margin-top: 4px;
+  font: normal 19px/1 var(--ui-body-font);
+}
+#setup-screen .home-fan-card-left {
+  left: 1px;
+  color: var(--ui-red-dark);
+  transform: rotate(-17deg) translateY(4px);
+}
+#setup-screen .home-fan-card-right {
+  right: 1px;
+  color: var(--ui-blue-dark);
+  transform: rotate(17deg) translateY(4px);
+}
+#setup-screen .home-fan-card-back {
+  z-index: 1;
+  left: 22px;
+  border-color: #fff;
+  background:
+    linear-gradient(135deg, transparent 46%, #ffffffa6 47% 49%, transparent 50% 57%, #ffffffa6 58% 60%, transparent 61%),
+    linear-gradient(145deg, #3d66c4, #1c3d85);
+  box-shadow: 0 4px 0 #142950;
+}
+#setup-screen .home-fan-card-back > span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffffa6;
+  border-radius: 50%;
+  color: #fff;
+  background: #1c3d85;
+  font-size: 15px;
+}
 body.game-active .game-screen .game-heading .back-button span {
   width: 34px;
   height: 34px;
@@ -13645,6 +13706,23 @@ body.game-active .game-screen .game-heading .back-button span {
   line-height: 1;
 }
 @media (max-width: 760px) {
+  #setup-screen .home-card-fan {
+    width: 74px;
+    height: 62px;
+    flex-basis: 74px;
+    transform: none;
+  }
+  #setup-screen .home-fan-card {
+    top: 6px;
+    width: 42px;
+    height: 56px;
+    border-width: 2px;
+    border-radius: 7px;
+  }
+  #setup-screen .home-fan-card b { font-size: 17px; }
+  #setup-screen .home-fan-card i { margin-top: 3px; font-size: 16px; }
+  #setup-screen .home-fan-card-back { left: 16px; }
+  #setup-screen .home-fan-card-back > span { width: 24px; height: 24px; font-size: 12px; }
   body.game-active .game-screen .game-heading .back-button span {
     width: 20px;
     height: 20px;
@@ -13667,4 +13745,85 @@ body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild
   font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
   font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 400;
+}
+
+body:not(.game-active):has(#setup-screen:not(.hidden)) {
+  background-color: #14264f;
+  background-image:
+    radial-gradient(ellipse at 8% 14%, rgba(233, 77, 88, .34), transparent 30rem),
+    radial-gradient(ellipse at 88% 16%, rgba(255, 209, 43, .22), transparent 26rem),
+    radial-gradient(ellipse at 13% 88%, rgba(32, 154, 99, .28), transparent 30rem),
+    radial-gradient(ellipse at 94% 82%, rgba(61, 102, 196, .36), transparent 32rem),
+    linear-gradient(145deg, #1a3265, #112247);
+}
+#setup-screen .setup-card-head {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(135deg, #fff, #fff9e8) padding-box,
+    linear-gradient(105deg, var(--ui-red), var(--ui-yellow), var(--ui-green), var(--ui-blue)) border-box;
+  box-shadow: 0 5px 0 #142950, 0 16px 30px rgba(8, 24, 55, .22);
+}
+#setup-screen .home-action-grid > #browse-games-button {
+  border-color: #fff;
+  color: #fff;
+  background: linear-gradient(145deg, #3d66c4, #1c3d85);
+  box-shadow: 0 5px 0 #142950, 0 15px 28px rgba(5, 15, 36, .3);
+}
+#setup-screen #browse-games-button .home-action-copy strong { color: #fff; }
+#setup-screen #browse-games-button .home-action-copy small { color: #e4edff; }
+#setup-screen .home-action-grid > #browse-games-button .home-action-icon {
+  border-color: #ffffffa6;
+  color: #fff;
+  background: #ffffff20;
+}
+#setup-screen .home-action-grid > #browse-games-button .home-action-arrow {
+  color: #fff;
+  background: var(--ui-red);
+  box-shadow: 0 2px 0 var(--ui-red-dark);
+}
+#setup-screen .game-mode-picker #group-game-button {
+  border-color: #b6e2cb;
+  color: #fff;
+  background: linear-gradient(145deg, #29ad72, #16784c);
+  box-shadow: 0 4px 0 #105d3b;
+}
+#setup-screen .game-mode-picker #group-game-button strong,
+#setup-screen .game-mode-picker #group-game-button span { color: #fff; }
+#setup-screen .game-mode-picker #training-game-button {
+  border-color: #f5df78;
+  color: var(--ui-ink);
+  background: linear-gradient(145deg, #ffe66d, #ffd12b);
+  box-shadow: 0 4px 0 #a98917;
+}
+#setup-screen .game-mode-picker #training-game-button strong { color: var(--ui-ink); }
+#setup-screen .game-mode-picker #training-game-button span { color: #554819; }
+#setup-screen .home-shortcuts button:nth-child(1) {
+  border-color: #a7dfc2;
+  color: #fff;
+  background: linear-gradient(145deg, #29ad72, #16784c);
+  box-shadow: 0 4px 0 #105d3b, 0 12px 22px rgba(5, 15, 36, .2);
+}
+#setup-screen .home-shortcuts button:nth-child(1) span {
+  color: #16784c;
+  background: #fff;
+}
+#setup-screen .home-shortcuts button:nth-child(2) {
+  border-color: #f5df78;
+  color: var(--ui-ink);
+  background: linear-gradient(145deg, #ffe66d, #ffd12b);
+  box-shadow: 0 4px 0 #a98917, 0 12px 22px rgba(5, 15, 36, .2);
+}
+#setup-screen .home-shortcuts button:nth-child(2) span {
+  color: #a33535;
+  background: #fff;
+}
+#setup-screen .home-shortcuts button:nth-child(3) {
+  border-color: #b8c9ef;
+  color: #fff;
+  background: linear-gradient(145deg, #3d66c4, #1c3d85);
+  box-shadow: 0 4px 0 #142950, 0 12px 22px rgba(5, 15, 36, .2);
+}
+#setup-screen .home-shortcuts button:nth-child(3) span {
+  color: #1c3d85;
+  background: #fff;
 }
