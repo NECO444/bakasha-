@@ -42,7 +42,20 @@
 
       <main>
         <section class="setup-screen hidden" id="setup-screen" aria-label="Choose a game">
-          <section class="setup-card" aria-labelledby="setup-title">
+          <section class="arcade-landing" aria-labelledby="arcade-landing-title">
+            <div class="arcade-landing-mark" aria-hidden="true">BAKASHA</div>
+            <p class="arcade-landing-kicker">OLD-SCHOOL CARD PLAY. NEW-SCHOOL CHAOS.</p>
+            <h1 id="arcade-landing-title">BAKASHA IS BACK</h1>
+            <p class="arcade-landing-copy">Classic card battles, reimagined for the arcade. Find a rival, invite your crew, or sharpen your strategy solo.</p>
+            <a class="arcade-landing-cta" href="#arcade-console">CHOOSE YOUR GAME <span aria-hidden="true">↓</span></a>
+            <p class="arcade-landing-note">NO DOWNLOADS. JUST DEAL IN AND PLAY.</p>
+          </section>
+          <section class="setup-card arcade-console" id="arcade-console" aria-label="Choose your game mode">
+            <header class="arcade-console-head">
+              <span class="arcade-console-status"><i aria-hidden="true"></i> PLAYER SELECT</span>
+              <div class="arcade-console-wordmark"><strong>BAKASHA</strong><small>RETRO REMASTERED</small></div>
+              <span class="arcade-console-status arcade-console-status-right">INSERT COIN <b aria-hidden="true">✦</b></span>
+            </header>
             <section class="home-resume-card hidden" id="home-resume-card" aria-label="Resume a game">
               <div class="home-side-eyebrow">BACK TO THE TABLE</div>
               <h2>Resume game</h2>
@@ -73,48 +86,54 @@
                 </span>
               </div>
             </div>
-            <div class="home-action-grid" aria-label="Online games">
-              <button class="home-action-card home-action-create" id="one-v-one-button" type="button">
-                <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 4.5 4.5"></path></svg></span>
-                <span class="home-action-copy"><strong>Find</strong><small>Join a game that's waiting</small></span>
-                <span class="home-action-arrow" aria-hidden="true">→</span>
-              </button>
-              <button class="home-action-card home-action-find" id="browse-games-button" type="button">
-                <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="5" width="10" height="15" rx="2" transform="rotate(-8 4.5 5)"></rect><rect x="9.5" y="4" width="10" height="15" rx="2" transform="rotate(8 9.5 4)"></rect><path d="M9 11.5h2m4 0h2"></path></svg></span>
-                <span class="home-action-copy"><strong>Duel</strong><small>Challenge a friend to play one-on-one</small></span>
-                <span class="home-action-arrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-            <div class="home-more-heading">
-              <h3>More ways to play</h3>
-            </div>
-            <div class="game-mode-picker" id="game-mode-picker" role="group" aria-label="Game type">
-              <button class="game-mode-option" id="group-game-button" type="button" aria-expanded="false" aria-controls="group-game-options"><strong>Group quest</strong><span>Play with 3–4 players</span></button>
-              <button class="game-mode-option training-mode-option" id="training-game-button" type="button"><strong>Solo play</strong><span>Practice against the system</span></button>
-            </div>
-            <div class="group-game-options hidden" id="group-game-options">
-              <button class="text-button mode-back-button" id="cancel-group-setup" type="button">← Back to game modes</button>
-              <span class="field-label">CHOOSE YOUR CREW SIZE</span>
-              <div class="count-picker" id="count-picker" role="group" aria-label="Number of players">
-                <button type="button" class="count-button" data-count="3" aria-pressed="false">3</button>
-                <button type="button" class="count-button active" data-count="4" aria-pressed="true">4</button>
-              </div>
-              <p class="group-mode-note">Everyone joins online. The host starts the game when every seat is filled.</p>
-              <button type="button" class="primary-button start-button" id="start-button">Create group game <span aria-hidden="true">→</span></button>
+            <div class="arcade-console-columns">
+              <section class="arcade-control-panel" aria-labelledby="arcade-online-title">
+                <header class="arcade-panel-heading"><span>01</span><h3 id="arcade-online-title">ONLINE PLAY</h3></header>
+                <div class="home-action-grid" aria-label="Online games">
+                  <button class="home-action-card home-action-create" id="one-v-one-button" type="button">
+                    <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 4.5 4.5"></path></svg></span>
+                    <span class="home-action-copy"><strong>Find a match</strong><small>Jump into an open game</small></span>
+                    <span class="home-action-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="home-action-card home-action-find" id="browse-games-button" type="button">
+                    <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="5" width="10" height="15" rx="2" transform="rotate(-8 4.5 5)"></rect><rect x="9.5" y="4" width="10" height="15" rx="2" transform="rotate(8 9.5 4)"></rect><path d="M9 11.5h2m4 0h2"></path></svg></span>
+                    <span class="home-action-copy"><strong>Challenge a friend</strong><small>Create or join a private duel</small></span>
+                    <span class="home-action-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </section>
+              <section class="arcade-control-panel" aria-labelledby="arcade-mode-title">
+                <header class="arcade-panel-heading"><span>02</span><h3 id="arcade-mode-title">CHOOSE YOUR MODE</h3></header>
+                <div class="game-mode-picker" id="game-mode-picker" role="group" aria-label="Game type">
+                  <button class="game-mode-option" id="group-game-button" type="button" aria-expanded="false" aria-controls="group-game-options"><strong>Group game</strong><span>Play with 3–4 players</span></button>
+                  <button class="game-mode-option training-mode-option" id="training-game-button" type="button"><strong>Solo practice</strong><span>Train against the system</span></button>
+                </div>
+                <div class="group-game-options hidden" id="group-game-options">
+                  <button class="text-button mode-back-button" id="cancel-group-setup" type="button">← Back to game modes</button>
+                  <span class="field-label">CHOOSE YOUR CREW SIZE</span>
+                  <div class="count-picker" id="count-picker" role="group" aria-label="Number of players">
+                    <button type="button" class="count-button" data-count="3" aria-pressed="false">3</button>
+                    <button type="button" class="count-button active" data-count="4" aria-pressed="true">4</button>
+                  </div>
+                  <p class="group-mode-note">Everyone joins online. The host starts the game when every seat is filled.</p>
+                  <button type="button" class="primary-button start-button" id="start-button">Create group game <span aria-hidden="true">→</span></button>
+                </div>
+              </section>
+              <aside class="home-side-card arcade-control-panel" id="home-side-card" aria-label="Arcade extras">
+                <header class="arcade-panel-heading"><span>03</span><h3>ARCADE EXTRAS</h3></header>
+                <div class="home-shortcuts">
+                  <button type="button" id="practice-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="m12 12 6-6m-2 0h2v2"></path></svg></span><strong>Practice</strong><small>with the bots</small></button>
+                  <button type="button" id="rules-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6c-2.7-1.8-5.4-2.1-8-1v14c2.6-1.1 5.3-.8 8 1m0-14c2.7-1.8 5.4-2.1 8-1v14c-2.6-1.1-5.3-.8-8 1m0-14v14"></path></svg></span><strong>Rules</strong><small>how to play</small></button>
+                  <button type="button" id="leaders-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v4m-4 3h8m-7-3h6"></path></svg></span><strong>Leaders</strong><small>this week</small></button>
+                </div>
+                <section class="online-now-card hidden" aria-label="Players online">
+                  <span class="online-now-dot" aria-hidden="true"></span>
+                  <span><strong id="online-now-count">—</strong><small>online now</small></span>
+                </section>
+                <p class="presence-status hidden" id="presence-status" role="status" aria-live="polite"></p>
+              </aside>
             </div>
           </section>
-          <aside class="home-side-card" id="home-side-card" aria-label="Online play">
-            <div class="home-shortcuts">
-              <button type="button" id="practice-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="m12 12 6-6m-2 0h2v2"></path></svg></span><strong>Practice</strong><small>with the bots</small></button>
-              <button type="button" id="rules-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6c-2.7-1.8-5.4-2.1-8-1v14c2.6-1.1 5.3-.8 8 1m0-14c2.7-1.8 5.4-2.1 8-1v14c-2.6-1.1-5.3-.8-8 1m0-14v14"></path></svg></span><strong>Rules</strong><small>how to play</small></button>
-              <button type="button" id="leaders-shortcut"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v4m-4 3h8m-7-3h6"></path></svg></span><strong>Leaders</strong><small>this week</small></button>
-            </div>
-            <section class="online-now-card hidden" aria-label="Players online">
-              <span class="online-now-dot" aria-hidden="true"></span>
-              <span><strong id="online-now-count">—</strong><small>online now</small></span>
-            </section>
-            <p class="presence-status hidden" id="presence-status" role="status" aria-live="polite"></p>
-          </aside>
         </section>
 
         <section class="online-screen hidden" id="online-screen" aria-label="Online play">
