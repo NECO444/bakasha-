@@ -13620,3 +13620,51 @@ body:not(.game-active) {
   #setup-screen .home-shortcuts button strong { font-size: 16px; }
   #setup-screen .home-shortcuts button small { font-size: 11px; }
 }
+
+body:not(.game-active):has(#setup-screen:not(.hidden)) {
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(110, 164, 255, .4), transparent 42rem),
+    linear-gradient(145deg, #2d66c4, #2453a4);
+}
+#setup-screen:not(.hidden) {
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, .08), transparent 34rem);
+}
+body.game-active .game-screen .game-heading .back-button span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ui-red);
+  box-shadow: 0 2px 0 var(--ui-red-dark);
+  font-size: 18px;
+  font-weight: 1000;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  body.game-active .game-screen .game-heading .back-button span {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+    font-size: 14px;
+  }
+}
+
+.playing-card[data-suit="wild"] > .card-face {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 400;
+  text-shadow: 0 1px 2px #17243b66;
+}
+.playing-card[data-suit="wild"] > .card-face::after {
+  content: none;
+}
+body.game-active .game-screen .table-surface .playing-card[data-suit="wild"] > .card-face,
+body.game-active .game-screen .table-surface .hand .playing-card[data-suit="wild"] > .card-face {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 400;
+}

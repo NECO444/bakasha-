@@ -148,6 +148,18 @@ test("Jack skips the opponent in a group and gives a 1v1 player a support turn",
   assert.equal(duel.jumpSupport, false);
 });
 
+test("a Joker can support a Jack in 1v1 and keeps its Pick 4 effect", () => {
+  const g = table({ hands: [[c("hearts", "J"), joker(), c("hearts", "3")], [c("clubs", "9"), c("clubs", "8")]] });
+  play(g, 0, c("hearts", "J"));
+  assert.equal(isPlayable(g, joker()), true);
+
+  play(g, 0, joker());
+  assert.equal(g.jumpSupport, false);
+  assert.equal(g.pending, 4);
+  assert.equal(g.pendingType, "draw-four");
+  assert.equal(g.current, 1);
+});
+
 test("a Jack supporting an 8 in 1v1 allows another Jack regardless of suit", () => {
   const g = table({
     hands: [[c("hearts", "8"), c("hearts", "J"), c("clubs", "J"), c("clubs", "3"), c("hearts", "9")], [c("clubs", "9"), c("clubs", "8")]],
@@ -202,6 +214,22 @@ test("an 8 needs same-suit support and reverses play when supported", () => {
   assert.equal(g.combo, null);
   assert.equal(g.direction, -1);
   assert.equal(g.current, 2);
+});
+
+test("a Joker can support an 8 and keeps its Pick 4 effect", () => {
+  const g = table({
+    names: ["Ann", "Ben", "Cal"],
+    hands: [[c("hearts", "8"), joker(), c("hearts", "9")], [c("spades", "9")], [c("clubs", "9")]],
+  });
+  play(g, 0, c("hearts", "8"));
+  assert.equal(isPlayable(g, joker()), true);
+
+  play(g, 0, joker());
+  assert.equal(g.combo, null);
+  assert.equal(g.direction, -1);
+  assert.equal(g.current, 2);
+  assert.equal(g.pending, 4);
+  assert.equal(g.pendingType, "draw-four");
 });
 
 test("group games continue through playoff rounds until one player remains", () => {

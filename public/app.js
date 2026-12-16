@@ -383,9 +383,9 @@ function isPlayable(card) {
       : card.rank === "JOKER" || card.rank === "2";
   }
   if (game.combo) {
-    return card.rank === "8" || card.suit === game.combo.lastCard.suit;
+    return card.rank === "8" || card.rank === "JOKER" || card.suit === game.combo.lastCard.suit;
   }
-  if (game.jumpSupport) return game.players.length === 2 && (card.rank === "J" || card.suit === topCard().suit);
+  if (game.jumpSupport) return game.players.length === 2 && (card.rank === "J" || card.rank === "JOKER" || card.suit === topCard().suit);
   if (game.freeSuitPlay) return true;
   if (game.demandedSuit) {
     return card.rank === "A" || card.rank === "JOKER" || card.suit === game.demandedSuit;
