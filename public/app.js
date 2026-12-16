@@ -2695,20 +2695,21 @@ for (const modalId of ["account-modal", "friends-modal", "stats-modal"]) {
   });
 }
 
-// Refresh active games frequently so turn changes appear promptly for both players.
+// Refresh room presence while polling for turn changes, including in background tabs.
 function pollDelay() {
+  if (document.hidden) return 15_000;
   if (online.reconnectAttempts > 0) {
-    return Math.min(30_000, 1000 * (2 ** Math.min(online.reconnectAttempts - 1, 5)));
+    return Math.min(5000, 1000 * (2 ** Math.min(online.reconnectAttempts - 1, 5)));
   }
   const data = online.publicData;
   if (!data || !data.game) return 3000; // lobby: waiting for a friend or for the host to start
   if (data.game.finished) return 1500;
-  return 1000;
+  return data.game.current === online.seat ? 1500 : 400;
 }
 
 function schedulePoll() {
   window.clearTimeout(online.pollTimer);
-  if (!online.roomCode) return;
+  if (!online.roomCode || online.movePending) return;
   online.pollTimer = window.setTimeout(async () => {
     await refreshRoomState();
     schedulePoll();
@@ -2716,7 +2717,7 @@ function schedulePoll() {
 }
 
 async function refreshRoomState() {
-  if (!online.roomCode || online.polling || document.hidden) return;
+  if (!online.roomCode || online.polling) return;
   online.polling = true;
   const code = online.roomCode;
   try {
@@ -3356,6 +3357,8 @@ function retryTimeoutSoon() {
 async function submitOnlineMove(action) {
   if (!onlineMode || !online.roomCode || online.movePending) return;
   if (action.type !== "timeout" && action.type !== "knock" && game.current !== onlineSeat) return;
+  window.clearTimeout(online.pollTimer);
+  online.pollTimer = null;
   online.optimisticCard = action.type === "play"
     ? online.ownHand.find((card) => card.id === action.cardId) || null
     : null;
@@ -3396,6 +3399,8 @@ async function submitOnlineMove(action) {
       online.timeoutSentAt = null;
       retryTimeoutSoon();
     }
+  } finally {
+    schedulePoll();
   }
 }
 

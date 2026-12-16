@@ -111,6 +111,24 @@ test("offline players pause online games until they reconnect", async () => {
   assert.equal(started.publicData.paused, false);
 });
 
+test("room state refreshes player presence after the write interval", async () => {
+  const host = await createTestAccount("presence_refresh");
+  const created = await handleCreate({ request: accountRequest("/api/rooms", host), body: {} });
+  const room = await loadRoom(created.roomCode);
+  const lastSeenAt = Date.now();
+  room.players[0].lastSeenAt = lastSeenAt;
+  await saveRoom(created.roomCode, room, lastSeenAt);
+
+  const refreshedAt = lastSeenAt + 10_000;
+  const state = await handleState({
+    request: req(created.roomCode, "state", created.token, host),
+    now: refreshedAt,
+  });
+
+  assert.equal((await loadRoom(created.roomCode)).players[0].lastSeenAt, refreshedAt);
+  assert.equal(state.publicData.serverNow, refreshedAt);
+});
+
 test("room access requires a signed-in account", async () => {
   await assert.rejects(handleCreate({ request: accountRequest("/api/rooms"), body: { name: "Guest" } }), (e) => e.status === 401);
   await assert.rejects(handleState({ request: req("2345", "state", "token") }), (e) => e.status === 401);
